@@ -18,6 +18,13 @@ export function setupVoting(apps, onClose) {
   }
   const lede = document.querySelector('.lede');
   const originalLede = lede.innerHTML;
+  const countdown = document.querySelector('#openingCountdown');
+  const koreaDay = time => Math.floor((time + 9 * 60 * 60 * 1000) / 86400000);
+  function refreshCountdown() {
+    const days = koreaDay(start) - koreaDay(Date.now());
+    countdown.textContent = days === 0 ? 'D-DAY' : 'D-' + days;
+    countdown.setAttribute('aria-label', days === 0 ? '전시가 오늘 시작됩니다' : '전시 시작까지 ' + days + '일 남았습니다');
+  }
   const beforeStart = () => Number.isFinite(start) && Date.now() < start;
   const closed = () => Number.isFinite(end) && Date.now() >= end;
   function ballot() {
@@ -33,6 +40,7 @@ export function setupVoting(apps, onClose) {
       document.querySelector('#overlay').classList.remove('resultsOpen');
       results.hidden = true;
       lede.innerHTML = originalLede;
+      countdown.hidden = true;
       document.querySelector('#enter').hidden = false;
       document.querySelector('.mode').hidden = false;
       return false;
@@ -42,10 +50,13 @@ export function setupVoting(apps, onClose) {
     document.querySelector('.mode').hidden = true;
     if (beforeStart() && !local) {
       document.querySelector('#overlay').classList.remove('resultsOpen');
-      lede.textContent = '전시 시작: ' + new Date(start).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) + ' (한국 시간)';
+      countdown.hidden = false;
+      refreshCountdown();
+      lede.textContent = '전시장은 ' + new Date(start).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric' }) + '부터 입장 가능합니다';
       results.hidden = true;
       return true;
     }
+    countdown.hidden = true;
     document.querySelector('.lede').textContent = '전시와 투표가 종료되었습니다. 관람해 주셔서 감사합니다.';
     document.querySelector('#overlay').classList.add('resultsOpen');
     results.hidden = false;
@@ -98,6 +109,7 @@ export function setupVoting(apps, onClose) {
   setInterval(() => {
     const state = beforeStart() ? 'before' : closed() ? 'closed' : 'open';
     if (state !== previousState) { previousState = state; showClosed(); }
+    else if (state === 'before' && !local && !countdown.hidden) refreshCountdown();
   }, 1000);
   showClosed();
   return {
