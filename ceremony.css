@@ -1,0 +1,55 @@
+#ceremony[hidden]{display:none}#ceremony{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;overflow:hidden;background:#080b1a;color:#f9eddb;font-family:Inter,Arial,'Apple SD Gothic Neo',sans-serif}.ceremony-header,.ceremony-footer{display:flex;justify-content:space-between;align-items:center;padding:22px 5%;font-size:11px;letter-spacing:.16em;color:#d8bd86}.ceremony-header button,.ceremony-footer button{border:1px solid #c5a76a;background:#181b30;color:#f4e5bd;padding:10px 14px;letter-spacing:0}.ceremony-stage{position:relative;flex:1;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#24294e 0,#111426 55%,#070915 100%)}.ceremony-stage:before{content:'';position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(#3c3040,#15121e);border-top:3px solid #b7955d;box-shadow:0 -8px 45px #c6a46744}.ceremony-stage canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}.ceremony-screen{position:absolute;top:7%;left:50%;transform:translateX(-50%);width:min(62%,700px);height:47%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;background:radial-gradient(ellipse,#26315e,#11152d);border:2px solid #c8a66b;box-shadow:0 0 0 7px #171829,0 0 55px #c5a76a33;color:#f6e7c5}.ceremony-screen small{font-size:clamp(8px,1vw,12px);letter-spacing:.22em;color:#d3b781}.ceremony-screen strong{font-size:clamp(27px,5vw,65px);letter-spacing:-.05em;margin:12px 0}.ceremony-screen em{font-style:normal;color:#e8bd69}.ceremony-category{font-size:clamp(17px,2.5vw,30px);font-weight:700}.ceremony-recipient{font-size:clamp(12px,1.5vw,20px);margin-top:10px;color:#dfc28e}.ceremony-bubble{position:absolute;z-index:3;bottom:46%;padding:12px 15px;border-radius:14px;background:#fff9ec;color:#2a2030;box-shadow:0 4px 20px #0005;max-width:24%;font-size:clamp(11px,1.2vw,16px);line-height:1.45}.ceremony-bubble:after{content:'';position:absolute;top:100%;left:50%;border:8px solid transparent;border-top-color:#fff9ec}.ceremony-host-bubble{right:5%;bottom:58%}.ceremony-winner-bubble{left:30%;bottom:55%}.ceremony-bubble[hidden]{display:none}@media(max-width:700px){.ceremony-header,.ceremony-footer{padding:15px;font-size:9px}.ceremony-screen{width:78%;height:29%;top:5%}.ceremony-bubble{max-width:38%}.ceremony-host-bubble{right:2%;bottom:55%}.ceremony-winner-bubble{left:15%;bottom:55%}}
+
+.ceremony-metric{margin-top:8px;color:#e8bd69;font-size:clamp(12px,1.3vw,18px)}.ceremony-header button[hidden]{display:none}
+.ceremony-lights{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .25s;overflow:hidden}.suspense .ceremony-lights{opacity:1}.ceremony-lights i{position:absolute;top:-30%;height:145%;width:25%;background:linear-gradient(to bottom,#ffe7a5a0,transparent 88%);clip-path:polygon(48% 0,52% 0,100% 100%,0 100%);transform-origin:50% 0;filter:blur(5px);mix-blend-mode:screen;animation:spotlight 1.2s ease-in-out infinite alternate}.ceremony-lights i:nth-child(1){left:12%;transform:rotate(-25deg)}.ceremony-lights i:nth-child(2){left:38%;animation-delay:-.4s}.ceremony-lights i:nth-child(3){left:64%;animation-delay:-.8s}@keyframes spotlight{from{rotate:-20deg;opacity:.45}to{rotate:25deg;opacity:1}}.ceremony-curtain{position:absolute;inset:0;z-index:5;pointer-events:none}.curtain-left,.curtain-right{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#45091f 0,#71132a 8%,#9d2339 16%,#5b0d22 24%);box-shadow:inset 0 0 55px #210511;transition:transform 1.8s cubic-bezier(.65,0,.25,1)}.curtain-left{left:0}.curtain-right{right:0;transform:scaleX(-1)}.curtain-open .curtain-left{transform:translateX(-100%)}.curtain-open .curtain-right{transform:translateX(100%) scaleX(-1)}.curtain-intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:#f5dfad;text-align:center;text-shadow:0 2px 8px #1b000b;transition:opacity .4s;pointer-events:auto}.curtain-intro span{font-size:10px;letter-spacing:.23em}.curtain-intro strong{font-size:clamp(32px,6vw,70px);letter-spacing:-.04em}.ceremony-start{padding:15px 26px;border:1px solid #f1d8a2;background:#d4ae69;color:#271323;font-weight:800;cursor:pointer}.ceremony-start[hidden]{display:none}.curtain-open .curtain-intro{opacity:0;pointer-events:none}@media(prefers-reduced-motion:reduce){.curtain-left,.curtain-right{transition-duration:.01s}.ceremony-lights i{animation:none}}
+
+.award-revealed .ceremony-screen small,.award-revealed .ceremony-screen strong{display:none}.award-revealed .ceremony-category{font-size:clamp(18px,2.5vw,30px);color:#e8bd69}.award-revealed .ceremony-recipient{font-size:clamp(24px,4vw,50px);font-weight:800;line-height:1.2;color:#fff8e9;overflow-wrap:anywhere}.award-revealed .ceremony-metric{font-size:clamp(19px,2.8vw,34px);font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.stage-darkness{position:absolute;inset:0;z-index:3;pointer-events:none;background:rgba(1,3,12,.92);opacity:0;transition:opacity .7s}.lights-off .stage-darkness{opacity:1}.host-lit .stage-darkness,.winner-lit .stage-darkness{opacity:1}.host-lit .stage-darkness{background:radial-gradient(ellipse 17% 27% at var(--host-light-x, 82%) var(--host-light-y, 62%),transparent 0%,rgba(1,3,12,.32) 48%,rgba(1,3,12,.9) 100%)}.winner-lit .stage-darkness{background:radial-gradient(ellipse 20% 28% at var(--winner-light-x, 29%) var(--winner-light-y, 64%),transparent 0%,rgba(1,3,12,.3) 48%,rgba(1,3,12,.9) 100%)}.winner-lit .ceremony-screen{z-index:1}.ceremony-bubble{z-index:4}@media(max-width:700px){.host-lit .stage-darkness{background:radial-gradient(ellipse 22% 23% at var(--host-light-x, 82%) var(--host-light-y, 57%),transparent 0%,rgba(1,3,12,.25) 45%,rgba(1,3,12,.92) 100%)}.winner-lit .stage-darkness{background:radial-gradient(ellipse 23% 23% at var(--winner-light-x, 27%) var(--winner-light-y, 58%),transparent 0%,rgba(1,3,12,.25) 45%,rgba(1,3,12,.92) 100%)}}
+
+.suspense .ceremony-lights{z-index:4}
+
+.ceremony-show-intro{display:none;position:absolute;inset:0 auto 0 50%;height:100%;width:auto;aspect-ratio:9/16;max-width:100%;transform:translateX(-50%);z-index:7;overflow:hidden;pointer-events:none;background:#070915;color:#fff}
+.intro-playing .ceremony-show-intro{display:block;animation:intro-finale 1s 15.672s both}
+.intro-playing .ceremony-stage{background:#000}
+.intro-playing .ceremony-stage>canvas,.intro-playing .ceremony-stage>.ceremony-screen,.intro-playing .ceremony-stage>.ceremony-bubble,.intro-playing .ceremony-stage>.ceremony-curtain{visibility:hidden}
+.intro-timelapse,.intro-dim{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.intro-timelapse{z-index:1}.intro-dim{z-index:2;background:rgba(3,5,15,.68);opacity:0;animation:intro-dim-in 1s 9.4s forwards}
+.intro-scene{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8%;opacity:0}
+.intro-scene p{margin:0;font-size:clamp(25px,4vw,42px);font-weight:800;line-height:1.4;letter-spacing:-.04em;text-shadow:0 2px 12px #000b}
+.intro-scene-one{animation:intro-act-one 4.7s ease both}.intro-scene-two{animation:intro-act-two 4.7s 4.7s ease both}.intro-scene-final{animation:intro-act-final 7.272s 9.4s ease both}
+.intro-scene-final strong{font:700 clamp(52px,9vw,104px)/.95 Georgia,serif;letter-spacing:-.04em;color:#f4dfb7}.intro-scene-final span{margin-top:22px;font-size:clamp(20px,3vw,32px);letter-spacing:.45em;color:#edcf97}
+@keyframes intro-act-one{0%{opacity:0;transform:translateY(20px)}15%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-12px)}}
+@keyframes intro-act-two{0%{opacity:0;transform:translateY(20px)}18%,76%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-12px)}}
+@keyframes intro-act-final{0%{opacity:0;transform:scale(.96)}15%,88%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.03)}}
+@keyframes intro-dim-in{to{opacity:1}}@keyframes intro-finale{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.intro-scene-one,.intro-scene-two,.intro-scene-final{transform:none}}
+.intro-playing .ceremony-stage:before{visibility:hidden}
+@media(max-width:700px){.ceremony-show-intro{width:100%;aspect-ratio:auto}}
+.ceremony-show-intro{container-type:inline-size}
+.intro-scene p{font-size:clamp(22px,6cqw,38px)}
+.intro-scene-final strong{font-size:clamp(36px,17cqw,90px)}
+.intro-scene-final span{font-size:clamp(18px,6cqw,30px)}
+
+.ceremony-bubble{bottom:auto;right:auto;transform:translate(-50%,-100%)}
+.ceremony-banner{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;z-index:0}
+.ceremony-banner[hidden]{display:none}
+.award-revealed .ceremony-screen:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#090d1cb3,#090d1cbb);z-index:1}
+.ceremony-screen>span,.ceremony-screen>strong,.ceremony-screen>small{position:relative;z-index:2}
+
+
+.award-revealed .stage-darkness{mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);mask-size:100% 100%,var(--screen-width) var(--screen-height);mask-position:0 0,var(--screen-left) var(--screen-top);mask-repeat:no-repeat;mask-composite:exclude}
+.ceremony-screen{border:0;box-shadow:none}
+.award-revealed .ceremony-screen:after,.award-revealed .ceremony-screen>small,.award-revealed .ceremony-screen>strong,.award-revealed .ceremony-screen>span{display:none}
+.ceremony-banner{object-fit:contain;opacity:1;background:#080b15}
+
+.ceremony-header,.ceremony-footer{position:absolute;z-index:8;right:0;padding:18px;pointer-events:none}
+.ceremony-header{top:0;left:0;justify-content:flex-end}.ceremony-footer{bottom:0}
+.ceremony-header button,.ceremony-footer button{pointer-events:auto}
+.ceremony-header>span,.ceremony-footer>span{display:none}
+.is-preview .ceremony-header>span{display:block;margin-right:auto;padding:8px 10px;background:#080b1acc}
+.ceremony-host-bubble{width:max-content;max-width:min(420px,42vw);overflow-wrap:anywhere}
+@media(max-width:700px){.ceremony-host-bubble{max-width:min(320px,65vw)}}
+
+.ceremony-bubble:after{left:var(--bubble-tail-x,50%);transform:translateX(-50%)}
+
+.ceremony-load-status{max-width:300px;margin:0;color:#fff3d7;font-size:14px;line-height:1.5}.ceremony-start:disabled{opacity:.6;cursor:wait}

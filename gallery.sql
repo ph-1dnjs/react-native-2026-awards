@@ -39,7 +39,9 @@ end $$;
 create or replace function public.gallery_vote_results()
 returns table (exhibit_id text, votes bigint) language sql security definer set search_path = '' as $$
   select v.exhibit_id, count(*) from public.gallery_votes v
-  where now() >= '2027-01-01T00:00:00+09:00'::timestamptz group by v.exhibit_id;
+  where now() >= '2027-01-01T00:00:00+09:00'::timestamptz
+    and v.created_at >= '2026-12-16T00:00:00+09:00'::timestamptz
+    and v.created_at < '2027-01-01T00:00:00+09:00'::timestamptz group by v.exhibit_id;
 $$;
 revoke all on function public.gallery_vote(uuid, text) from public;
 revoke all on function public.gallery_vote_results() from public;
@@ -58,3 +60,72 @@ returns void language sql security definer set search_path = '' as $$
 $$;
 revoke all on function public.gallery_applause(text) from public;
 grant execute on function public.gallery_applause(text) to anon, authenticated;
+
+-- 전시 기간에 발생한 활동만 집계합니다. 기존 박수 누적치는 시험·기간 외 기록이 섞일 수 있어 제외합니다.
+create table if not exists public.gallery_award_activity (
+  exhibit_id text primary key check (exhibit_id in ('eonmyeongnok','snap','where','sketchcatch','ilguda','harugi','inuna')),
+  applause bigint not null default 0,
+  npc_dialogues bigint not null default 0,
+  guestbook bigint not null default 0
+);
+alter table public.gallery_award_activity add column if not exists guestbook bigint not null default 0;
+alter table public.gallery_award_activity enable row level security;
+revoke all on public.gallery_award_activity from public, anon, authenticated;
+
+create or replace function public.gallery_applause(p_exhibit_id text)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if now() < '2026-12-16T00:00:00+09:00'::timestamptz or now() >= '2027-01-01T00:00:00+09:00'::timestamptz then
+    raise exception 'Exhibition is closed';
+  end if;
+  insert into public.gallery_applause_counts (exhibit_id, count) values (p_exhibit_id, 1)
+    on conflict (exhibit_id) do update set count = public.gallery_applause_counts.count + 1;
+  insert into public.gallery_award_activity (exhibit_id, applause) values (p_exhibit_id, 1)
+    on conflict (exhibit_id) do update set applause = public.gallery_award_activity.applause + 1;
+end $$;
+
+create or replace function public.gallery_npc_dialogue(p_exhibit_id text)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if now() < '2026-12-16T00:00:00+09:00'::timestamptz or now() >= '2027-01-01T00:00:00+09:00'::timestamptz then
+    raise exception 'Exhibition is closed';
+  end if;
+  insert into public.gallery_award_activity (exhibit_id, npc_dialogues) values (p_exhibit_id, 1)
+    on conflict (exhibit_id) do update set npc_dialogues = public.gallery_award_activity.npc_dialogues + 1;
+end $$;
+revoke all on function public.gallery_npc_dialogue(text) from public;
+grant execute on function public.gallery_npc_dialogue(text) to anon, authenticated;
+
+create or replace function public.gallery_record_guestbook_award()
+returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if now() >= '2026-12-16T00:00:00+09:00'::timestamptz and now() < '2027-01-01T00:00:00+09:00'::timestamptz then
+    insert into public.gallery_award_activity (exhibit_id, guestbook) values (new.exhibit_id, 1)
+      on conflict (exhibit_id) do update set guestbook = public.gallery_award_activity.guestbook + 1;
+  end if;
+  return new;
+end $$;
+revoke all on function public.gallery_record_guestbook_award() from public;
+drop trigger if exists gallery_guestbook_award_insert on public.gallery_guestbook;
+create trigger gallery_guestbook_award_insert after insert on public.gallery_guestbook
+  for each row execute function public.gallery_record_guestbook_award();
+
+create or replace function public.gallery_award_stats()
+returns table (exhibit_id text, votes bigint, applause bigint, npc_dialogues bigint, guestbook bigint)
+language plpgsql security definer set search_path = '' as $$
+begin
+  if now() < '2027-01-01T00:00:00+09:00'::timestamptz then
+    raise exception 'Exhibition is not finished';
+  end if;
+  return query
+  with exhibits(id) as (values ('eonmyeongnok'),('snap'),('where'),('sketchcatch'),('ilguda'),('harugi'),('inuna')),
+  vote_totals as (
+    select v.exhibit_id, count(*) as total from public.gallery_votes v
+    where v.created_at >= '2026-12-16T00:00:00+09:00'::timestamptz and v.created_at < '2027-01-01T00:00:00+09:00'::timestamptz group by v.exhibit_id
+  )
+  select e.id, coalesce(v.total, 0), coalesce(a.applause, 0), coalesce(a.npc_dialogues, 0), coalesce(a.guestbook, 0)
+  from exhibits e left join vote_totals v on v.exhibit_id = e.id
+  left join public.gallery_award_activity a on a.exhibit_id = e.id;
+end $$;
+revoke all on function public.gallery_award_stats() from public;
+grant execute on function public.gallery_award_stats() to anon, authenticated;

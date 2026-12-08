@@ -1,4 +1,4 @@
-export function setupVoting(apps, onClose) {
+export function setupVoting(apps, onClose, onCeremony) {
   const config = window.GALLERY_CONFIG || {};
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) || location.protocol === 'file:';
   const start = config.exhibitionStartsAt ? Date.parse(config.exhibitionStartsAt) : NaN;
@@ -35,8 +35,9 @@ export function setupVoting(apps, onClose) {
     voteButton.disabled = submitting || !shared || beforeStart() || closed() || !saved || Boolean(saved.exhibitId);
     voteStatus.textContent = !shared ? '투표를 위해 서버 연결이 필요합니다.' : saved?.exhibitId ? '투표를 완료했습니다. 한 번 제출한 투표는 변경할 수 없습니다.' : saved ? '투표 용지 1장 · 한 작품에 투표할 수 있습니다.' : '입장 후 투표 용지를 받을 수 있습니다.';
   }
+  let ceremonyShown = false;
   function showClosed() {
-    if (exhibitorAccess || ((!beforeStart() || local) && !closed())) {
+    if ((exhibitorAccess || !beforeStart() || local) && !closed()) {
       document.querySelector('#overlay').classList.remove('resultsOpen');
       results.hidden = true;
       lede.innerHTML = originalLede;
@@ -56,6 +57,7 @@ export function setupVoting(apps, onClose) {
       results.hidden = true;
       return true;
     }
+    if (!ceremonyShown) { ceremonyShown = true; onCeremony(); }
     countdown.hidden = true;
     document.querySelector('.lede').textContent = '전시와 투표가 종료되었습니다. 관람해 주셔서 감사합니다.';
     document.querySelector('#overlay').classList.add('resultsOpen');
