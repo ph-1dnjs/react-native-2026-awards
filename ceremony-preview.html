@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RN AWARDS 2026 시상식 미리보기</title><link rel="stylesheet" href="./ceremony.css?v=11"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script></head><body>
+<script type="module">
+import { setupCeremony } from './ceremony.js?v=14';
+const apps = [
+  { id: 'snap', name: 'I Snap This', author: '코비', screens: ['./assets/exhibits/snap.png'] },
+  { id: 'where', name: '어디쯤', author: '아르민', screens: ['./assets/exhibits/where.png'] },
+  { id: 'ilguda', name: '일구다', author: '애니', screens: ['./assets/exhibits/ilguda.png'] },
+  { id: 'inuna', name: 'inuna', author: '우나', screens: ['./assets/exhibits/inuna.png'] }
+];
+const previewAwards = [
+  { category: '환호상', exhibitId: 'snap', metric: '받은 박수 128회', explanation: '관람객에게 128회의 박수를 받아 환호상을 수상하게 되었습니다. 축하합니다!' },
+  { category: '수다쟁이상', exhibitId: 'where', metric: 'NPC 대화 342회', explanation: 'NPC가 관람객과 342번 대화해 수다쟁이상을 수상하게 되었습니다. 축하합니다!' },
+  { category: '따뜻한 한마디상', exhibitId: 'ilguda', metric: '방명록 56개', explanation: '따뜻한 방명록 56개가 모여 따뜻한 한마디상을 수상하게 되었습니다. 축하합니다!' },
+  { category: '인기상', exhibitId: 'inuna', metric: '득표율 32.5% · 65표 / 200표', explanation: '200표 중 65표, 32.5%의 득표율로 인기상을 수상하게 되었습니다. 축하합니다!' }
+];
+setupCeremony(apps, { preview: true, previewAwards }).show();
+</script></body></html>

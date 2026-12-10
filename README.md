@@ -1,7 +1,7 @@
-# React Native 2026 Awards
+# RN 2026 Winter Gallery v2
 
 ## 실행
-`python3 -m http.server 8080` 실행 후 `http://localhost:8080/react-native-2026-awards/` 접속 (서버 루트가 상위 폴더일 때). 폴더 안에서 서버를 실행했다면 `/`로 접속합니다.
+`python3 -m http.server 8080` 실행 후 `http://localhost:8080/rn2026-gallery-v2/` 접속 (서버 루트가 상위 폴더일 때). 폴더 안에서 서버를 실행했다면 `/`로 접속합니다.
 
 ## 조작
 - WASD: 이동
@@ -53,8 +53,10 @@
 이 입장 제한은 공개 정적 사이트의 화면 제어입니다. 파일과 클라이언트 코드는 공개되어 있으므로 비공개 자료를 보호하는 보안 경계로 사용하면 안 됩니다. 키를 공유받은 사람도 전시자로 입장할 수 있습니다.
 
 ## 종료 후 시상식
-전시 기간의 실제 기록으로 환호상(박수), 수다쟁이상(NPC 대화), 따뜻한 한마디상(방명록), 인기상(투표)을 순서대로 선정합니다. 인기상은 마지막에 발표하며 최고 기록이 같으면 공동 수상합니다. 기록이 0인 부문은 시상하지 않습니다. 득표율은 전체 유효 투표를 기준으로 합니다.
+전시 기간의 실제 기록으로 환호상(박수), 수다쟁이상(NPC 대화), 따뜻한 한마디상(방명록), 인기상(투표)을 순서대로 선정합니다. 인기상은 마지막에 발표합니다. 같은 부문에서 최고 기록이 같으면 공동 수상하며, 기록이 0인 부문은 시상하지 않습니다. 득표율은 전체 유효 투표 수를 기준으로 합니다.
 
-운영 전에 Supabase SQL Editor에서 `gallery.sql`을 적용해야 합니다. `gallery_award_activity`에는 전시 기간에 발생한 활동만 기록하며, 시험 기록이 섞일 수 있는 기존 박수 누적치는 시상에 사용하지 않습니다. NPC 대화는 전시 중 말풍선이 생성될 때 집계하고, 방명록은 전시 중 등록 시 집계합니다. 적용 이전 활동은 소급 집계할 수 없습니다. 종료 시각을 변경할 때는 `config.js`와 `gallery.sql`의 기간을 함께 변경합니다. 익명 공개 요청의 중복이나 조작은 완전히 차단되지 않습니다.
+운영 전에 Supabase SQL Editor에서 `gallery.sql`을 적용하고 웹 파일도 배포해야 합니다. 새 `gallery_award_activity`에는 전시 기간에 기록된 활동만 저장되며, 기존 `gallery_applause_counts`에는 시험 데이터가 섞일 수 있어 시상에는 사용하지 않습니다. NPC 대화는 전시 중 말풍선이 생성될 때 기록됩니다. 방명록은 전시 기간 중 등록 시점에 집계되며, 전시 종료 후 등록된 글은 결과에 반영되지 않습니다. 집계가 적용되기 전에 발생한 활동은 소급 집계할 수 없습니다. 종료 시각을 바꾸는 경우 `config.js`와 `gallery.sql`의 모든 기간을 함께 변경해야 합니다.
 
-인트로 배경은 [cokacmotion 데모 160](https://github.com/kstost/cokacmotion/tree/main/skills/aimotion/demos/160-time-lapse)의 타임랩스 코드를 사용합니다. 해당 라이선스는 `assets/cokacmotion/LICENSE`에 포함되어 있습니다.
+종료 후 집계 연결이 실패하면 시상 시작 대신 재시도 버튼이 표시됩니다. 미리보기 `/ceremony-preview.html`의 수상자와 숫자는 별도의 임시 예시이며 실제 결과에 반영되지 않습니다. 익명 공개 요청이므로 중복 투표, 박수·방명록·NPC 대화 요청의 조작을 완전히 막지는 못합니다.
+
+인트로 배경은 [cokacmotion 데모 160](https://github.com/kstost/cokacmotion/tree/main/skills/aimotion/demos/160-time-lapse)의 타임랩스 코드를 사용합니다. 데모 캡션과 시계 표시는 제거했으며, 라이선스는 `assets/cokacmotion/LICENSE`에 포함되어 있습니다.
