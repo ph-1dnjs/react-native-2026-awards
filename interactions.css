@@ -60,3 +60,5 @@ body:not(.voteOnly) #guestbookCounter{color:#777168}
  body.mobileActive:not(.voteOnly) #guestbookForm{position:fixed;z-index:6;left:0;right:0;bottom:var(--guestbook-keyboard-offset,0px);margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#f0eee8;border-top:1px solid #d8d3ca;border-bottom:0;box-shadow:0 -4px 12px #0000000a}
  body.mobileActive:not(.voteOnly) #guestbook input{font-size:16px}
 }
+/* Show the voting column above the general rule that hides non-guestbook columns. */
+body.votingOpen #detail .credits>.col:first-child:not(#guestbook){display:block}
