@@ -11,9 +11,12 @@ export function setupVoting(apps, onClose, onCeremony) {
   const voteCode = document.querySelector('#voteCode');
   const codeFields = document.querySelector('#voteCodeFields');
   const sendCode = document.querySelector('#sendVoteCode');
+  const resendTimer = document.querySelector('#voteResendTimer');
+  let resendAt = 0;
   const contact = document.querySelector('#voteContact');
   let requestedEmail = '';
   let finished = false;
+  let testFinished = false;
   voteStatus.textContent = '이메일 인증 후 한 작품에 투표할 수 있습니다.';
   const results = document.querySelector('#voteResults');
   let currentApp = null;
@@ -41,14 +44,18 @@ export function setupVoting(apps, onClose, onCeremony) {
   }
   function refreshVote() {
     const disabled = submitting || !shared || (beforeStart() && !exhibitorAccess) || closed() || finished;
-    sendCode.disabled = disabled;
+    const seconds = Math.max(0, Math.ceil((resendAt - Date.now()) / 1000));
+    sendCode.disabled = disabled || seconds > 0;
+    resendTimer.hidden = seconds === 0;
+    resendTimer.textContent = seconds ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}` : '';
+    sendCode.textContent = requestedEmail ? '인증번호 재발송' : '인증번호 받기';
     voteButton.disabled = disabled;
     voteEmail.disabled = submitting || finished;
     voteCode.disabled = submitting || finished;
     if (!shared) voteStatus.textContent = '투표를 위해 서버 연결이 필요합니다.';
     else if (beforeStart() && !exhibitorAccess) voteStatus.textContent = '전시 시작 후 투표할 수 있습니다.';
     else if (closed()) voteStatus.textContent = '투표가 종료되었습니다.';
-    else if (beforeStart() && exhibitorAccess && !requestedEmail && !finished) voteStatus.textContent = '이메일 인증 후 테스트 투표할 수 있습니다. 실제 집계에는 반영되지 않습니다.';
+
   }
   function showContact() {
     const url = config.voteContactUrl || '';
@@ -123,17 +130,18 @@ export function setupVoting(apps, onClose, onCeremony) {
     return true;
   }
   sendCode.addEventListener('click', async () => {
-    if (showClosed() || submitting || !shared || finished || !voteEmail.reportValidity()) return;
+    if (showClosed() || submitting || !shared || finished || Date.now() < resendAt || !voteEmail.reportValidity()) return;
     const email = voteEmail.value.trim().toLowerCase();
     submitting = true; refreshVote();
     try {
       await auth('otp', { email, create_user: true });
       requestedEmail = email;
       codeFields.hidden = false;
+      resendAt = Date.now() + 60000;
       voteStatus.textContent = '이메일로 보낸 인증번호를 입력해 주세요.';
       voteCode.focus();
     } catch (error) {
-      voteStatus.textContent = error.code === 'over_email_send_rate_limit' || error.code === 'over_request_rate_limit' ? '인증번호 발송 요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.' : '인증번호를 보내지 못했습니다. 이메일 주소를 확인하고 다시 시도해 주세요.';
+      voteStatus.textContent = error.code === 'over_email_send_rate_limit' || error.code === 'over_request_rate_limit' ? '인증번호 발송 요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.' : '인증번호를 보내지 못했습니다. 잠시 후 다시 시도하거나 관리자에게 문의해 주세요.';
     } finally { submitting = false; refreshVote(); }
   });
   voteForm.addEventListener('submit', async event => {
@@ -147,6 +155,7 @@ export function setupVoting(apps, onClose, onCeremony) {
       const session = await auth('verify', { email: requestedEmail, token: voteCode.value.trim(), type: 'email' });
       const result = await rpc('gallery_vote', { p_exhibit_id: app.id, p_test_key: beforeStart() ? localStorage.getItem('rn2026-exhibitor-key') : null }, session.access_token);
       finished = true;
+      testFinished = result === 'test_duplicate' || result === 'test_ok';
       if (result === 'duplicate' || result === 'test_duplicate') {
         voteStatus.textContent = '이미 투표한 이메일 주소입니다. 도움이 필요하면 관리자에게 문의해 주세요.';
         showContact();
@@ -162,7 +171,16 @@ export function setupVoting(apps, onClose, onCeremony) {
   let previousState = '';
   setInterval(() => {
     const state = beforeStart() ? 'before' : closed() ? 'closed' : 'open';
-    if (state !== previousState) { previousState = state; showClosed(); }
+    if (state !== previousState) {
+      if (previousState === 'before' && state === 'open') {
+        if (testFinished) { finished = false; testFinished = false; contact.hidden = true; }
+        requestedEmail = ''; resendAt = 0; voteCode.value = ''; codeFields.hidden = true;
+      }
+      previousState = state;
+      if (state === 'open' && !finished && !requestedEmail) voteStatus.textContent = '이메일 인증 후 한 작품에 투표할 수 있습니다.';
+      showClosed();
+    }
+    if (resendAt) refreshVote();
     else if (state === 'before' && !local) refreshCountdown();
   }, 1000);
   showClosed();
@@ -170,7 +188,7 @@ export function setupVoting(apps, onClose, onCeremony) {
     enter() {
       return !showClosed();
     },
-    allowExhibitor() { exhibitorAccess = true; showClosed(); refreshVote(); },
+    allowExhibitor() { exhibitorAccess = true; showClosed(); if (beforeStart() && !requestedEmail && !finished) voteStatus.textContent = '이메일 인증 후 테스트 투표할 수 있습니다. 실제 집계에는 반영되지 않습니다.'; refreshVote(); },
     select(app) { currentApp = app; refreshVote(); }
   };
 }
