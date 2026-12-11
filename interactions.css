@@ -70,7 +70,7 @@ body.voteOnly #voteClose{top:42px;right:18px;width:44px;height:44px;color:rgba(2
 .voteRule{height:1px;background:linear-gradient(90deg,rgba(217,191,140,.08),#d9bf8c 50%,rgba(217,191,140,.08))}
 #detail .voteKicker{margin:18px 0 0;color:#d9bf8c;font:500 11px 'Gothic A1',sans-serif;letter-spacing:.38em}
 .voteWork{display:flex;align-items:center;gap:16px;min-width:0;margin-top:16px}
-.voteIcon{width:60px;height:60px;flex:none;border-radius:14px;object-fit:cover;box-shadow:0 0 0 1px #d9bf8c66,0 10px 24px -8px #000b}
+.voteIcon{width:60px;height:60px;flex:none;border-radius:14px;object-fit:cover;box-shadow:0 10px 24px -8px #000b}
 body.voteOnly #detail .credits>.col:first-child .voteWork h2{margin:0;font:italic 700 38px/1 'Bodoni Moda',serif;font-optical-sizing:none;font-variation-settings:'opsz' 6;color:#fff4dc;overflow-wrap:anywhere}
 #voteBy{margin-top:6px;font-size:13px;font-weight:700;color:rgba(245,236,216,.78)}#voteCategory{color:#d9bf8c}
 .votePerf{margin:26px -30px 22px;border-top:2px dashed rgba(217,191,140,.28)}
@@ -83,8 +83,8 @@ body.voteOnly #sendVoteCode,body.voteOnly #voteButton,body.voteOnly #voteContinu
 body.voteOnly #voteForm button:disabled{cursor:default;background:rgba(217,191,140,.18);color:rgba(245,236,216,.5);box-shadow:none;opacity:1}
 .voteWho{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:10px;background:rgba(217,191,140,.07);box-shadow:inset 0 0 0 1px rgba(217,191,140,.16);font-size:14px;font-weight:700;color:#f5ecd8}
 .voteWho span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-body.voteOnly #voteForm .voteWho button,body.voteOnly #voteForm .voteResend button{flex:none;margin:0;padding:6px 2px;border:0;background:none;color:#d9bf8c;font:700 13px 'Gothic A1',sans-serif;text-decoration:underline;text-underline-offset:3px}
-body.voteOnly #voteForm .voteResend button:disabled{color:rgba(245,236,216,.4);text-decoration:none}
+body.voteOnly #voteForm .voteWho button,body.voteOnly #voteForm .voteCodeActions button{flex:none;margin:0;padding:6px 2px;border:0;background:none;color:#d9bf8c;font:700 13px 'Gothic A1',sans-serif;text-decoration:underline;text-underline-offset:3px}
+body.voteOnly #voteForm .voteCodeActions button:disabled{color:rgba(245,236,216,.4);text-decoration:none}
 .voteCodeLabel{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:20px}
 #voteResendTimer{color:#f3e6c8;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
 body.voteOnly .voteCodeInput{position:relative;width:100%;max-width:none;margin-top:10px}
@@ -109,3 +109,9 @@ body.voteOnly #detail #voteStatus{margin:10px 0 0;color:rgba(245,236,216,.78);fo
  .votePerf{margin-left:-20px;margin-right:-20px}.voteBoxes span{height:46px;font-size:20px}
  body.voteOnly #detail .credits>.col:first-child .voteWork h2{font-size:32px}
 }
+
+.voteCodeActions{display:flex;align-items:center;gap:10px}
+body.voteOnly #sendVoteCode.isSending,body.voteOnly #resendVoteCode.isSending{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+body.voteOnly #sendVoteCode.isSending:before,body.voteOnly #resendVoteCode.isSending:before{content:'';width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:voteSpin .7s linear infinite}
+@keyframes voteSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){body.voteOnly #sendVoteCode.isSending:before,body.voteOnly #resendVoteCode.isSending:before{animation:none}}

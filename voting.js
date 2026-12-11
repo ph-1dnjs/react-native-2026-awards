@@ -27,6 +27,7 @@ export function setupVoting(apps, onClose, onCeremony) {
   const results = document.querySelector('#voteResults');
   let currentApp = null;
   let submitting = false;
+  let sendingCode = false;
   let exhibitorAccess = false;
   const shared = Boolean(config.supabaseUrl && config.supabaseAnonKey);
   async function rpc(name, body = {}, token = config.supabaseAnonKey) {
@@ -55,7 +56,12 @@ export function setupVoting(apps, onClose, onCeremony) {
     resendCode.disabled = disabled || seconds > 0;
     resendTimer.hidden = seconds === 0;
     resendTimer.textContent = seconds ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}` : '';
-    sendCode.textContent = requestedEmail ? '인증번호 다시 받기' : '인증번호 받기';
+    sendCode.textContent = sendingCode ? '발송 중' : requestedEmail ? '인증번호 다시 받기' : '인증번호 받기';
+    resendCode.textContent = sendingCode ? '발송 중' : '재발송';
+    sendCode.classList.toggle('isSending', sendingCode);
+    resendCode.classList.toggle('isSending', sendingCode);
+    sendCode.setAttribute('aria-busy', String(sendingCode));
+    resendCode.setAttribute('aria-busy', String(sendingCode));
     voteButton.disabled = disabled;
     voteEmail.disabled = submitting || finished;
     voteCode.disabled = submitting || finished;
@@ -139,7 +145,7 @@ export function setupVoting(apps, onClose, onCeremony) {
   async function sendVerificationCode() {
     if (showClosed() || submitting || !shared || finished || Date.now() < resendAt || !voteEmail.reportValidity()) return;
     const email = voteEmail.value.trim().toLowerCase();
-    submitting = true; refreshVote();
+    sendingCode = true; submitting = true; refreshVote();
     try {
       await auth('otp', { email, create_user: true });
       requestedEmail = email;
@@ -149,11 +155,11 @@ export function setupVoting(apps, onClose, onCeremony) {
       voteCode.value = '';
       updateCodeBoxes();
       resendAt = Date.now() + 60000;
-      voteStatus.textContent = '이메일로 보낸 인증번호를 입력해 주세요.';
+      voteStatus.textContent = '';
       voteCode.focus();
     } catch (error) {
       voteStatus.textContent = error.code === 'over_email_send_rate_limit' || error.code === 'over_request_rate_limit' ? '인증번호 발송 요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.' : '인증번호를 보내지 못했습니다. 잠시 후 다시 시도하거나 관리자에게 문의해 주세요.';
-    } finally { submitting = false; refreshVote(); }
+    } finally { sendingCode = false; submitting = false; refreshVote(); }
   }
   sendCode.addEventListener('click', sendVerificationCode);
   resendCode.addEventListener('click', sendVerificationCode);
