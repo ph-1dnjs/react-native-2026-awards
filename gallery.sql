@@ -23,17 +23,45 @@ create table if not exists public.gallery_votes (
 alter table public.gallery_votes enable row level security;
 revoke all on public.gallery_votes from anon, authenticated;
 
-create or replace function public.gallery_vote(p_ballot_id uuid, p_exhibit_id text)
+-- 기존 익명 투표 함수는 더 이상 호출할 수 없도록 제거합니다.
+drop function if exists public.gallery_vote(uuid, text);
+alter table public.gallery_votes add column if not exists voter_email text;
+create unique index if not exists gallery_votes_voter_email_unique on public.gallery_votes (lower(voter_email)) where voter_email is not null;
+
+create table if not exists public.gallery_test_votes (
+  voter_email text primary key,
+  exhibit_id text not null,
+  created_at timestamptz not null default now()
+);
+alter table public.gallery_test_votes enable row level security;
+revoke all on public.gallery_test_votes from public, anon, authenticated;
+
+create or replace function public.gallery_vote(p_exhibit_id text, p_test_key text default null)
 returns text language plpgsql security definer set search_path = '' as $$
-declare chosen text;
+declare verified_email text;
 begin
-  if now() < '2026-12-16T00:00:00+09:00'::timestamptz or now() >= '2027-01-01T00:00:00+09:00'::timestamptz then
+  if now() >= '2027-01-01T00:00:00+09:00'::timestamptz then
     raise exception 'Voting is closed';
   end if;
-  insert into public.gallery_votes (ballot_id, exhibit_id) values (p_ballot_id, p_exhibit_id)
-    on conflict (ballot_id) do nothing;
-  select exhibit_id into chosen from public.gallery_votes where ballot_id = p_ballot_id;
-  return chosen;
+  select lower(trim(email)) into verified_email from auth.users
+    where id = auth.uid() and email_confirmed_at is not null and email is not null;
+  if verified_email is null or verified_email = '' then
+    raise exception 'Verified email required';
+  end if;
+  if p_exhibit_id not in ('eonmyeongnok','snap','where','sketchcatch','ilguda','harugi','inuna') then
+    raise exception 'Invalid exhibit';
+  end if;
+  if now() < '2026-12-16T00:00:00+09:00'::timestamptz then
+    if public.gallery_verify_exhibitor_key(p_test_key) is null then raise exception 'Voting is closed'; end if;
+    insert into public.gallery_test_votes (voter_email, exhibit_id) values (verified_email, p_exhibit_id) on conflict do nothing;
+    if not found then return 'test_duplicate'; end if;
+    return 'test_ok';
+  end if;
+  insert into public.gallery_votes (ballot_id, exhibit_id, voter_email)
+    values (gen_random_uuid(), p_exhibit_id, verified_email)
+    on conflict (lower(voter_email)) where voter_email is not null do nothing;
+  if not found then return 'duplicate'; end if;
+  return 'ok';
 end $$;
 
 create or replace function public.gallery_vote_results()
@@ -43,9 +71,10 @@ returns table (exhibit_id text, votes bigint) language sql security definer set 
     and v.created_at >= '2026-12-16T00:00:00+09:00'::timestamptz
     and v.created_at < '2027-01-01T00:00:00+09:00'::timestamptz group by v.exhibit_id;
 $$;
-revoke all on function public.gallery_vote(uuid, text) from public;
+revoke all on function public.gallery_vote(text, text) from public;
 revoke all on function public.gallery_vote_results() from public;
-grant execute on function public.gallery_vote(uuid, text), public.gallery_vote_results() to anon, authenticated;
+grant execute on function public.gallery_vote(text, text) to authenticated;
+grant execute on function public.gallery_vote_results() to anon, authenticated;
 
 create table if not exists public.gallery_applause_counts (
   exhibit_id text primary key check (exhibit_id in ('eonmyeongnok','snap','where','sketchcatch','ilguda','harugi','inuna')),

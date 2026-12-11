@@ -10,3 +10,5 @@
 #openingCountdown{margin-top:28px;color:#e7c891;font-size:clamp(48px,8vw,88px);font-weight:800;line-height:1;letter-spacing:-.04em}
 #openingCountdown[hidden]{display:none}
 #overlay #openingCountdown:not([hidden]) + .lede{margin-top:18px;font-size:clamp(23px,2.5vw,30px);color:#f5f2ed}
+
+#voteForm label{display:block;margin:10px 0 5px;font-size:12px;color:#bfb3a5}#voteForm input{box-sizing:border-box;width:100%;max-width:280px;padding:9px;border:1px solid #8d7856;background:#201c18;color:#f5f2ed}#voteForm button{margin-top:8px}#sendVoteCode{background:#d5b28d;border:0;color:#1c1712;font-weight:700;padding:10px 15px}#sendVoteCode:disabled{opacity:.5}#voteContact{display:inline-block;margin-top:6px;color:#d5b28d;font-size:12px}#voteCodeFields[hidden],#voteContact[hidden]{display:none}
