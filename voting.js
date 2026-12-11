@@ -11,6 +11,12 @@ export function setupVoting(apps, onClose, onCeremony) {
   const voteCode = document.querySelector('#voteCode');
   const codeFields = document.querySelector('#voteCodeFields');
   const sendCode = document.querySelector('#sendVoteCode');
+  const resendCode = document.querySelector('#resendVoteCode');
+  const emailFields = document.querySelector('#voteEmailFields');
+  const sentEmail = document.querySelector('#voteSentEmail');
+  const codeBoxes = [...document.querySelectorAll('.voteBoxes span')];
+  const voteDone = document.querySelector('#voteDone');
+  const voteContinue = document.querySelector('#voteContinue');
   const resendTimer = document.querySelector('#voteResendTimer');
   let resendAt = 0;
   const contact = document.querySelector('#voteContact');
@@ -46,9 +52,10 @@ export function setupVoting(apps, onClose, onCeremony) {
     const disabled = submitting || !shared || (beforeStart() && !exhibitorAccess) || closed() || finished;
     const seconds = Math.max(0, Math.ceil((resendAt - Date.now()) / 1000));
     sendCode.disabled = disabled || seconds > 0;
+    resendCode.disabled = disabled || seconds > 0;
     resendTimer.hidden = seconds === 0;
     resendTimer.textContent = seconds ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}` : '';
-    sendCode.textContent = requestedEmail ? '인증번호 재발송' : '인증번호 받기';
+    sendCode.textContent = requestedEmail ? '인증번호 다시 받기' : '인증번호 받기';
     voteButton.disabled = disabled;
     voteEmail.disabled = submitting || finished;
     voteCode.disabled = submitting || finished;
@@ -129,25 +136,41 @@ export function setupVoting(apps, onClose, onCeremony) {
     refreshVote();
     return true;
   }
-  sendCode.addEventListener('click', async () => {
+  async function sendVerificationCode() {
     if (showClosed() || submitting || !shared || finished || Date.now() < resendAt || !voteEmail.reportValidity()) return;
     const email = voteEmail.value.trim().toLowerCase();
     submitting = true; refreshVote();
     try {
       await auth('otp', { email, create_user: true });
       requestedEmail = email;
+      emailFields.hidden = true;
+      sentEmail.textContent = email;
       codeFields.hidden = false;
+      voteCode.value = '';
+      updateCodeBoxes();
       resendAt = Date.now() + 60000;
       voteStatus.textContent = '이메일로 보낸 인증번호를 입력해 주세요.';
       voteCode.focus();
     } catch (error) {
       voteStatus.textContent = error.code === 'over_email_send_rate_limit' || error.code === 'over_request_rate_limit' ? '인증번호 발송 요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.' : '인증번호를 보내지 못했습니다. 잠시 후 다시 시도하거나 관리자에게 문의해 주세요.';
     } finally { submitting = false; refreshVote(); }
+  }
+  sendCode.addEventListener('click', sendVerificationCode);
+  resendCode.addEventListener('click', sendVerificationCode);
+  document.querySelector('#voteChangeEmail').addEventListener('click', () => {
+    codeFields.hidden = true; emailFields.hidden = false; voteStatus.textContent = ''; voteEmail.focus();
   });
+  function updateCodeBoxes() {
+    voteCode.value = voteCode.value.replace(/[^0-9]/g, '').slice(0, 8);
+    codeBoxes.forEach((box, index) => { box.textContent = voteCode.value[index] || ''; box.classList.toggle('filled', index < voteCode.value.length); });
+  }
+  voteCode.addEventListener('input', updateCodeBoxes);
+  voteContinue.addEventListener('click', () => document.querySelector('#voteClose').click());
   voteForm.addEventListener('submit', async event => {
     event.preventDefault();
     if (showClosed() || submitting || !currentApp || !requestedEmail || finished) return;
     if (voteEmail.value.trim().toLowerCase() !== requestedEmail) { voteStatus.textContent = '변경된 이메일로 인증번호를 다시 받아 주세요.'; return; }
+    if (voteCode.value.length !== 8) { voteStatus.textContent = '이메일의 8자리 인증번호를 입력해 주세요.'; return; }
     const app = currentApp;
     if (!confirm(`${app.name}에 투표하시겠습니까? 제출 후 변경할 수 없습니다.`)) return;
     submitting = true; refreshVote();
@@ -160,6 +183,7 @@ export function setupVoting(apps, onClose, onCeremony) {
         voteStatus.textContent = '이미 투표한 이메일 주소입니다. 도움이 필요하면 관리자에게 문의해 주세요.';
         showContact();
       } else if (result === 'ok' || result === 'test_ok') {
+        voteForm.hidden = true; voteDone.hidden = false; voteContinue.hidden = false;
         if (result === 'ok') { try { localStorage.setItem(key, JSON.stringify({ exhibitId: app.id })); } catch {} }
         voteStatus.textContent = result === 'test_ok' ? '테스트 투표를 완료했습니다. 실제 집계에는 반영되지 않습니다.' : '투표를 완료했습니다. 한 번 제출한 투표는 변경할 수 없습니다.';
       } else { finished = false; throw new Error('예상하지 못한 응답'); }
@@ -174,7 +198,7 @@ export function setupVoting(apps, onClose, onCeremony) {
     if (state !== previousState) {
       if (previousState === 'before' && state === 'open') {
         if (testFinished) { finished = false; testFinished = false; contact.hidden = true; }
-        requestedEmail = ''; resendAt = 0; voteCode.value = ''; codeFields.hidden = true;
+        requestedEmail = ''; resendAt = 0; voteCode.value = ''; codeFields.hidden = true; emailFields.hidden = false; voteForm.hidden = false; voteDone.hidden = true; voteContinue.hidden = true; updateCodeBoxes();
       }
       previousState = state;
       if (state === 'open' && !finished && !requestedEmail) voteStatus.textContent = '이메일 인증 후 한 작품에 투표할 수 있습니다.';
@@ -189,6 +213,6 @@ export function setupVoting(apps, onClose, onCeremony) {
       return !showClosed();
     },
     allowExhibitor() { exhibitorAccess = true; showClosed(); if (beforeStart() && !requestedEmail && !finished) voteStatus.textContent = '이메일 인증 후 테스트 투표할 수 있습니다. 실제 집계에는 반영되지 않습니다.'; refreshVote(); },
-    select(app) { currentApp = app; refreshVote(); }
+    select(app) { currentApp = app; document.querySelector('#voteIcon').src = './assets/icons/' + app.id + '.png'; document.querySelector('#voteBy').textContent = app.author + ' · ' + app.tag; refreshVote(); }
   };
 }
