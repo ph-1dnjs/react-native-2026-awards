@@ -62,3 +62,7 @@ body:not(.voteOnly) #guestbookCounter{color:#777168}
 }
 /* Show the voting column above the general rule that hides non-guestbook columns. */
 body.votingOpen #detail .credits>.col:first-child:not(#guestbook){display:block}
+
+#voteClose{display:none}
+body.voteOnly #detail .topStrip{display:none}
+body.voteOnly #voteClose{display:grid;place-items:center;position:absolute;top:14px;right:16px;z-index:2;width:36px;height:36px;padding:0;border:0;background:none;color:#f5f2ed;font-size:28px;line-height:1;cursor:pointer}
