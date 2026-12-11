@@ -1,0 +1,62 @@
+.mobileExhibitActions{display:none}
+body.voteOnly #detail #guestbook{display:none}
+body.voteOnly #detail .credits>.col:first-child{display:block}
+body.voteOnly #detail .credits>.col:first-child h2{display:block;font-size:28px;line-height:1.2;margin-bottom:18px}
+body.voteOnly #detail .credits>.col:first-child #appAuthor,body.voteOnly #detail .credits>.col:first-child #appDesc{display:none}
+#guestbookList{display:block;columns:3 130px;column-gap:12px}
+.guestEntry{display:inline-block;width:100%;min-height:0;margin:0 0 12px;break-inside:avoid}
+@media(max-width:700px){
+ body.mobileActive #detail,body.mobileActive.tourMode #detail{inset:0;z-index:20;width:100%;height:100%;max-height:none;display:none;overflow-y:auto;overscroll-behavior:contain;background:#17141b;scrollbar-width:none;align-items:start}
+ body.mobileActive #detail::-webkit-scrollbar{display:none}
+ body.mobileActive #detail .topStrip,body.mobileActive.tourMode #detail .topStrip{position:sticky;top:0;left:0;right:0;bottom:auto;width:100%;height:52px;padding:0 20px;background:#17141b;justify-content:flex-end}
+ body.mobileActive #detail .credits,body.mobileActive.tourMode #detail .credits{position:relative;width:100%;height:auto;max-height:none;display:block;overflow:visible;padding:12px 20px 40px;border:0;border-radius:0;background:transparent}
+ body.mobileActive #detail .credits>.col:not(#guestbook){display:none}
+ body.mobileActive.votingOpen #detail .credits>.col:first-child{display:block;margin-bottom:24px}
+ body.mobileActive #detail #guestbook{display:block}
+ body.mobileActive #guestbookList,body.mobileActive.tourMode #guestbookList{max-height:none;overflow:visible;columns:2 130px}
+ body.mobileActive #guestbookForm{position:static}
+ .mobileExhibitActions{display:flex;align-items:center;gap:12px;margin:0 0 30px}
+ #mobileExhibitName{flex:1;font-size:21px;font-weight:700}
+ #guestbook #showVoting{float:none;margin:0!important;padding:9px 10px;background:#d5b28d;color:#1c1712;border-radius:8px}
+ .mobileStoreLinks{display:flex;gap:8px}
+ #detail .mobileStoreLinks a{padding:0;border:0;display:block;width:38px;height:38px}
+ .mobileStoreLinks img{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px}
+ .mobileStoreLinks a.disabled{opacity:.35;pointer-events:none}
+ body.mobileActive.voteOnly #detail #guestbook{display:none}
+}
+#aimHint{display:none;position:absolute;left:calc(50% + 22px);top:calc(50% + 20px);font-size:12px;font-weight:700;color:#fff4dc;text-shadow:0 1px 5px #000;white-space:nowrap;pointer-events:none}
+body.aimed:not(.detailOpen):not(.wheelOpen):not(.tourMode) #aimHint{display:block}
+@media(max-width:700px){#aimHint{display:none!important}}
+/* A guestbook wall with individual paper notes. */
+body:not(.voteOnly) #detail .credits{background:#f0eee8;border-color:#ddd8cd;border-radius:2px;color:#292723}
+body:not(.voteOnly) #detail .topStrip #close{color:#35312c}
+.guestbookHeading{text-align:center;color:#282723;padding:4px 0 18px}
+.guestbookHeading span{font-size:10px;letter-spacing:.16em;color:#777168}
+#detail .guestbookHeading h2{margin:12px 0 0;font:700 32px/1.2 serif;letter-spacing:.18em;color:#25231f}
+body:not(.voteOnly) #guestbookNote,body:not(.voteOnly) #guestbookStatus{color:#777168;text-align:center}
+body:not(.voteOnly) #guestbookList{padding:18px 12px;background:#e4e1da;column-gap:8px}
+body:not(.voteOnly) .guestEntry,body:not(.voteOnly) .guestEntry:nth-child(even){position:relative;background:#fffefa;color:#38352f;box-shadow:1px 3px 5px #69645b38;margin-bottom:8px;padding:18px 12px 12px;transform:rotate(-1deg)}
+body:not(.voteOnly) .guestEntry:nth-child(even){transform:rotate(1deg)}
+body:not(.voteOnly) .guestEntry:before{content:'';position:absolute;top:5px;left:50%;width:5px;height:5px;border-radius:50%;background:#b0aaa0}
+body:not(.voteOnly) .guestEntry small{color:#938d83}
+body:not(.voteOnly) #guestbookForm{border-color:#aaa49a}
+body:not(.voteOnly) #guestbook input{color:#292723}
+body:not(.voteOnly) #guestbookForm button{color:#39352e}
+body:not(.voteOnly) #guestbookCounter{color:#777168}
+@media(max-width:700px){body.mobileActive:not(.voteOnly) #detail,body.mobileActive.tourMode:not(.voteOnly) #detail,body.mobileActive:not(.voteOnly) #detail .topStrip,body.mobileActive.tourMode:not(.voteOnly) #detail .topStrip{background:#f0eee8}body.mobileActive:not(.voteOnly) #detail .credits,body.mobileActive.tourMode:not(.voteOnly) #detail .credits{background:transparent;color:#292723}body.mobileActive:not(.voteOnly) #mobileExhibitName{color:#292723}}
+.closeMobile{display:none}
+@media(max-width:700px){
+ body.mobileActive #detail .topStrip,body.mobileActive.tourMode #detail .topStrip{position:sticky;top:0;z-index:5;display:flex;gap:8px;height:auto;min-height:64px;padding:10px 16px;border-bottom:1px solid #d8d3ca}
+ body.mobileActive #detail .topStrip .mobileExhibitActions{display:flex;align-items:center;flex:1;min-width:0;gap:8px;margin:0}
+ body.mobileActive #mobileExhibitName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+ body.mobileActive #detail .topStrip #showVoting{float:none;margin:0!important;padding:8px;background:#d5b28d;color:#1c1712;border:0;border-radius:8px;font-size:12px;white-space:nowrap}
+ body.mobileActive #detail .topStrip .mobileStoreLinks{flex:none}
+ body.mobileActive #detail .topStrip .mobileStoreLinks a{width:32px;height:32px}
+ body.mobileActive #detail .topStrip #close{display:grid;place-items:center;flex:none;width:32px;height:32px;padding:0;font-size:27px;line-height:1}
+ body.mobileActive #close .closeDesktop{display:none}
+ body.mobileActive #close .closeMobile{display:block}
+ body.mobileActive.voteOnly #detail .topStrip .mobileExhibitActions{display:none}
+ body.mobileActive:not(.voteOnly) #detail .credits,body.mobileActive.tourMode:not(.voteOnly) #detail .credits{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+ body.mobileActive:not(.voteOnly) #guestbookForm{position:fixed;z-index:6;left:0;right:0;bottom:var(--guestbook-keyboard-offset,0px);margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#f0eee8;border-top:1px solid #d8d3ca;border-bottom:0;box-shadow:0 -4px 12px #0000000a}
+ body.mobileActive:not(.voteOnly) #guestbook input{font-size:16px}
+}
