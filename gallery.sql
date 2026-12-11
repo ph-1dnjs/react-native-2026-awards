@@ -71,7 +71,7 @@ returns table (exhibit_id text, votes bigint) language sql security definer set 
     and v.created_at >= '2026-12-16T00:00:00+09:00'::timestamptz
     and v.created_at < '2027-01-01T00:00:00+09:00'::timestamptz group by v.exhibit_id;
 $$;
-revoke all on function public.gallery_vote(text, text) from public;
+revoke all on function public.gallery_vote(text, text) from public, anon;
 revoke all on function public.gallery_vote_results() from public;
 grant execute on function public.gallery_vote(text, text) to authenticated;
 grant execute on function public.gallery_vote_results() to anon, authenticated;
