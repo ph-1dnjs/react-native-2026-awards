@@ -201,7 +201,7 @@ export function setupVoting(apps, onClose, onCeremony) {
         requestedEmail = ''; resendAt = 0; voteCode.value = ''; codeFields.hidden = true; emailFields.hidden = false; voteForm.hidden = false; voteDone.hidden = true; voteContinue.hidden = true; updateCodeBoxes();
       }
       previousState = state;
-      if (state === 'open' && !finished && !requestedEmail) voteStatus.textContent = '이메일 인증 후 한 작품에 투표할 수 있습니다.';
+      if (state === 'open' && !finished && !requestedEmail) voteStatus.textContent = '';
       showClosed();
     }
     if (resendAt) refreshVote();
@@ -213,6 +213,6 @@ export function setupVoting(apps, onClose, onCeremony) {
       return !showClosed();
     },
     allowExhibitor() { exhibitorAccess = true; showClosed(); if (beforeStart() && !requestedEmail && !finished) voteStatus.textContent = '이메일 인증 후 테스트 투표할 수 있습니다. 실제 집계에는 반영되지 않습니다.'; refreshVote(); },
-    select(app) { currentApp = app; document.querySelector('#voteIcon').src = './assets/icons/' + app.id + '.png'; document.querySelector('#voteBy').textContent = app.author + ' · ' + app.tag; refreshVote(); }
+    select(app) { currentApp = app; document.querySelector('#voteIcon').src = './assets/icons/' + app.id + '.png'; document.querySelector('#voteAuthor').textContent = app.author; document.querySelector('#voteCategory').textContent = app.tag; refreshVote(); }
   };
 }

@@ -62,46 +62,50 @@ body.voteOnly #detail .topStrip{display:none}
 body.voteOnly #voteClose{display:grid;place-items:center;position:absolute;top:14px;right:16px;z-index:2;width:36px;height:36px;padding:0;border:0;background:none;color:#f5f2ed;font-size:28px;line-height:1;cursor:pointer}
 
 /* Ballot ticket */
-body.voteOnly #detail .credits{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:32px 34px 26px;background:linear-gradient(150deg,#201a26,#100f16 70%);border:1px solid #6a5949;border-radius:16px;color:#f5f2ed;overflow-x:hidden;overflow-y:auto}
+body.voteOnly #detail{background:#000a;backdrop-filter:blur(6px)}
+body.voteOnly #detail .credits{position:relative;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:30px 30px 34px;overflow-x:hidden;overflow-y:auto;border:0;border-radius:0;background:linear-gradient(180deg,#1b1520 0%,#120e15 60%,#0f0c11 100%);color:#f5ecd8;font-family:'Gothic A1',sans-serif;filter:drop-shadow(0 30px 60px #0009);-webkit-mask:radial-gradient(circle 6px at 50% 0,#0000 97%,#000) 50% 0/20px 51% repeat-x,radial-gradient(circle 6px at 50% 100%,#0000 97%,#000) 50% 100%/20px 51% repeat-x;mask:radial-gradient(circle 6px at 50% 0,#0000 97%,#000) 50% 0/20px 51% repeat-x,radial-gradient(circle 6px at 50% 100%,#0000 97%,#000) 50% 100%/20px 51% repeat-x}
+body.voteOnly #detail .credits:before{content:'';position:absolute;left:0;right:0;top:0;height:160px;pointer-events:none;background:radial-gradient(70% 100% at 50% 0%,rgba(217,191,140,.16),transparent 70%)}
 body.voteOnly #detail .credits>.col:first-child{margin:0}
-body.voteOnly #voteClose{top:12px;right:12px;color:#d8c7ae}
-.voteRule{height:2px;background:linear-gradient(90deg,#a88551,#e6cea0,#a88551)}
-#detail .voteKicker{margin:25px 0 20px;color:#c3a477;font-size:10px;font-weight:700;letter-spacing:.2em}
-.voteWork{display:flex;align-items:center;gap:16px;min-width:0}
-.voteIcon{width:60px;height:60px;flex:none;border-radius:14px;object-fit:cover}
-body.voteOnly #detail .credits>.col:first-child .voteWork h2{margin:0 0 7px;font:700 23px/1.15 Inter,Arial,'Apple SD Gothic Neo',sans-serif;letter-spacing:-.03em;overflow-wrap:anywhere}
-#voteBy{font-size:12px;color:#b5aaa8}
-.votePerf{position:relative;margin:28px -34px;border-top:1px dashed #85715b}
-.votePerf:before,.votePerf:after{content:'';position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:#08080c;border:1px solid #6a5949}
-.votePerf:before{left:-9px}.votePerf:after{right:-9px}
+body.voteOnly #voteClose{top:42px;right:18px;width:44px;height:44px;color:rgba(245,236,216,.78);font-size:26px}
+.voteRule{height:1px;background:linear-gradient(90deg,rgba(217,191,140,.08),#d9bf8c 50%,rgba(217,191,140,.08))}
+#detail .voteKicker{margin:18px 0 0;color:#d9bf8c;font:500 11px 'Gothic A1',sans-serif;letter-spacing:.38em}
+.voteWork{display:flex;align-items:center;gap:16px;min-width:0;margin-top:16px}
+.voteIcon{width:60px;height:60px;flex:none;border-radius:14px;object-fit:cover;box-shadow:0 0 0 1px #d9bf8c66,0 10px 24px -8px #000b}
+body.voteOnly #detail .credits>.col:first-child .voteWork h2{margin:0;font:italic 700 38px/1 'Bodoni Moda',serif;font-optical-sizing:none;font-variation-settings:'opsz' 6;color:#fff4dc;overflow-wrap:anywhere}
+#voteBy{margin-top:6px;font-size:13px;font-weight:700;color:rgba(245,236,216,.78)}#voteCategory{color:#d9bf8c}
+.votePerf{margin:26px -30px 22px;border-top:2px dashed rgba(217,191,140,.28)}
 body.voteOnly #voting{margin:0}
-body.voteOnly #voteForm label{margin:0 0 9px;color:#eee2d0;font-size:12px;font-weight:700}
-body.voteOnly #voteForm #voteEmail{width:100%;max-width:none;height:48px;padding:0 14px;background:#16131b;border:1px solid #63574e;border-radius:7px;color:#fff;font-size:16px}
-body.voteOnly #voteEmail:focus{outline:1px solid #d3b47e}
-body.voteOnly #detail #voting .voteHelp{margin:10px 0 19px;color:#a99fa1;font-size:12px;line-height:1.6}
-body.voteOnly #sendVoteCode,body.voteOnly #voteButton,body.voteOnly #voteContinue{width:100%;min-height:48px;margin:0;border:0;border-radius:7px;background:#d9bc86;color:#1b1718;font-weight:700;font-size:14px}
-body.voteOnly #voteForm button:disabled{opacity:.45;cursor:default}
-.voteWho{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:22px;color:#ddd0c3;font-size:13px;overflow-wrap:anywhere}
-body.voteOnly #voteForm .voteWho button,body.voteOnly #voteForm .voteResend button{flex:none;margin:0;padding:4px 0;border:0;background:none;color:#d4b782;font-size:12px;text-decoration:underline}
-.voteCodeLabel{display:flex;justify-content:space-between;align-items:center;gap:8px}
-#voteResendTimer{color:#d9bc86;font-size:12px;font-variant-numeric:tabular-nums}
-body.voteOnly .voteCodeInput{position:relative;width:100%;max-width:none}
-.voteBoxes{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
-.voteBoxes span{display:grid;place-items:center;height:46px;border:1px solid #63574e;border-radius:6px;background:#16131b;color:#f8e8ca;font-size:20px;font-weight:700}
-.voteBoxes span.filled{border-color:#c8a777}
+body.voteOnly #voteForm label{margin:0 0 8px;color:#f5ecd8;font-size:13px;font-weight:700}
+body.voteOnly #voteForm #voteEmail{width:100%;max-width:none;height:52px;padding:0 16px;background:#0006;border:1px solid #d9bf8c52;border-radius:10px;color:#fff4dc;font:600 16px 'Gothic A1',sans-serif}
+body.voteOnly #voteEmail:focus{outline:none;border-color:#d9bf8c;box-shadow:0 0 0 3px #d9bf8c2e}
+body.voteOnly #detail #voting .voteHelp{margin:10px 0 0;color:rgba(245,236,216,.78);font-size:13px;line-height:1.6}
+body.voteOnly #sendVoteCode,body.voteOnly #voteButton,body.voteOnly #voteContinue{width:100%;height:56px;margin:22px 0 0;border:0;border-radius:10px;background:linear-gradient(180deg,#ebd6aa,#c9a96e);color:#3e2b0c;font:800 16px 'Gothic A1',sans-serif;letter-spacing:.02em;box-shadow:inset 0 0 0 1px #fff4dc66,0 14px 30px -14px #d9bf8c99}
+body.voteOnly #voteForm button:disabled{cursor:default;background:rgba(217,191,140,.18);color:rgba(245,236,216,.5);box-shadow:none;opacity:1}
+.voteWho{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:10px;background:rgba(217,191,140,.07);box-shadow:inset 0 0 0 1px rgba(217,191,140,.16);font-size:14px;font-weight:700;color:#f5ecd8}
+.voteWho span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.voteOnly #voteForm .voteWho button,body.voteOnly #voteForm .voteResend button{flex:none;margin:0;padding:6px 2px;border:0;background:none;color:#d9bf8c;font:700 13px 'Gothic A1',sans-serif;text-decoration:underline;text-underline-offset:3px}
+body.voteOnly #voteForm .voteResend button:disabled{color:rgba(245,236,216,.4);text-decoration:none}
+.voteCodeLabel{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:20px}
+#voteResendTimer{color:#f3e6c8;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+body.voteOnly .voteCodeInput{position:relative;width:100%;max-width:none;margin-top:10px}
+.voteBoxes{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.voteBoxes span{display:grid;place-items:center;height:54px;border-radius:8px;background:#0006;box-shadow:inset 0 0 0 1px #d9bf8c52;color:#fff4dc;font:700 24px 'Bodoni Moda',serif}
+.voteBoxes span.filled{box-shadow:inset 0 0 0 1px #d9bf8c99}
 body.voteOnly #voteForm .voteCodeInput input{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;padding:0!important;opacity:0;cursor:text}
 .voteCodeInput:focus-within .voteBoxes span{outline:1px solid #b89b70}
-.voteResend{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:11px 0 20px;color:#a99fa1;font-size:11px;line-height:1.5}
-#voteDone{text-align:center}.voteSeal{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 12px;border:1px solid #d1b079;border-radius:50%;color:#d1b079;font-size:27px}
-body.voteOnly #detail #voting .voteDoneTitle{margin:0;color:#f5ebd7;font:italic 700 31px/1.2 Georgia,serif}.voteDoneTitle span{color:#d7ba80}
-body.voteOnly #detail #voteStatus{margin:14px 0 0;color:#c4b6aa;font-size:12px;line-height:1.6}
-body.voteOnly #voteContinue{margin-top:20px}
-.voteBottomRule{margin-top:25px}
+.voteResend{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;color:rgba(245,236,216,.78);font-size:13px;line-height:1.5}
+#voteDone{text-align:center;padding:6px 0 2px}.voteSeal{display:grid;place-items:center;width:84px;height:84px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f8eed8,#c9a96e 55%,#8a6d40);box-shadow:0 0 0 6px #d9bf8c1f,0 0 40px #d9bf8c59;color:#3e2b0c;font-size:36px}
+body.voteOnly #detail #voting .voteDoneTitle{margin:20px 0 0;color:#f3e6c8;font:italic 700 44px/1 'Bodoni Moda',serif}.voteDoneTitle span{color:#e08a9a}
+body.voteOnly #detail #voteStatus{margin:10px 0 0;color:rgba(245,236,216,.78);font-size:13px;line-height:1.6}body.voteOnly #detail #voteStatus:empty{display:none}
+.voteBottomRule{margin-top:26px}
 #voteEmailFields[hidden],#voteCodeFields[hidden],#voteForm[hidden],#voteDone[hidden],#voteContinue[hidden],#voteResendTimer[hidden]{display:none}
 @media(max-width:700px){
- body.mobileActive.voteOnly #detail,body.mobileActive.tourMode.voteOnly #detail{align-items:center;justify-items:center;padding:16px;background:#000b}
- body.mobileActive.voteOnly #detail .credits,body.mobileActive.tourMode.voteOnly #detail .credits{width:min(440px,100%);max-height:calc(100dvh - 32px);padding:28px 24px 22px;border:1px solid #6a5949;border-radius:16px;background:linear-gradient(150deg,#201a26,#100f16 70%);overflow-x:hidden;overflow-y:auto}
+ body.mobileActive.voteOnly #detail,body.mobileActive.tourMode.voteOnly #detail{align-items:center;justify-items:center;padding:16px;background:#000a}
+ body.mobileActive.voteOnly #detail .credits,body.mobileActive.tourMode.voteOnly #detail .credits{width:min(440px,100%);max-height:calc(100dvh - 32px);padding:30px 30px 34px;border:0;border-radius:0;background:linear-gradient(180deg,#1b1520 0%,#120e15 60%,#0f0c11 100%);overflow-x:hidden;overflow-y:auto}
  body.mobileActive.voteOnly #detail .credits>.col:first-child{margin:0}
- .votePerf{margin-left:-24px;margin-right:-24px}
- .voteBoxes{gap:4px}.voteBoxes span{height:42px;font-size:18px}
+}
+@media(max-width:420px){
+ body.mobileActive.voteOnly #detail .credits,body.mobileActive.tourMode.voteOnly #detail .credits{padding:26px 20px 30px}
+ .votePerf{margin-left:-20px;margin-right:-20px}.voteBoxes span{height:46px;font-size:20px}
+ body.voteOnly #detail .credits>.col:first-child .voteWork h2{font-size:32px}
 }
