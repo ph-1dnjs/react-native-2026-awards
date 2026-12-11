@@ -48,6 +48,7 @@ export function setupVoting(apps, onClose, onCeremony) {
     if (!shared) voteStatus.textContent = '투표를 위해 서버 연결이 필요합니다.';
     else if (beforeStart() && !exhibitorAccess) voteStatus.textContent = '전시 시작 후 투표할 수 있습니다.';
     else if (closed()) voteStatus.textContent = '투표가 종료되었습니다.';
+    else if (beforeStart() && exhibitorAccess && !requestedEmail && !finished) voteStatus.textContent = '이메일 인증 후 테스트 투표할 수 있습니다. 실제 집계에는 반영되지 않습니다.';
   }
   function showContact() {
     const url = config.voteContactUrl || '';
