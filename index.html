@@ -73,14 +73,14 @@ const whereRenderer=new CSS3DRenderer();whereRenderer.setSize(innerWidth,innerHe
 Object.assign(whereRenderer.domElement.style,{position:'fixed',inset:'0',zIndex:'1',pointerEvents:'none'});document.body.appendChild(whereRenderer.domElement);
 const whereScene=new THREE.Scene();const whereVideo=document.createElement('video');
 whereVideo.muted=true;whereVideo.loop=true;whereVideo.playsInline=true;whereVideo.preload='none';
-whereVideo.style.cssText='width:360px;height:768px;border-radius:49px;object-fit:cover;pointer-events:none;opacity:0';
+whereVideo.style.cssText='width:360px;height:768px;border-radius:49px;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .7s ease';
 const wherePage=new CSS3DObject(whereVideo);wherePage.scale.setScalar(1.57/360);
 whereExhibit.screen.updateWorldMatrix(true,false);whereExhibit.screen.getWorldPosition(wherePage.position);whereExhibit.screen.getWorldQuaternion(wherePage.quaternion);
 wherePage.translateZ(.003);wherePage.visible=false;whereScene.add(wherePage);
 let whereRendered=false,whereStarted=false;whereVideo.addEventListener('playing',()=>{whereVideo.style.opacity='1'});
 const sketchExhibit=exhibits.find(ex=>ex.app.id==='sketchcatch');
 const sketchVideo=document.createElement('video');sketchVideo.muted=true;sketchVideo.loop=true;sketchVideo.playsInline=true;sketchVideo.preload='none';
-sketchVideo.style.cssText='width:360px;height:768px;border-radius:49px;object-fit:cover;pointer-events:none;opacity:0';
+sketchVideo.style.cssText='width:360px;height:768px;border-radius:49px;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .7s ease';
 const sketchPage=new CSS3DObject(sketchVideo);sketchPage.scale.setScalar(1.57/360);
 sketchExhibit.screen.updateWorldMatrix(true,false);sketchExhibit.screen.getWorldPosition(sketchPage.position);sketchExhibit.screen.getWorldQuaternion(sketchPage.quaternion);
 sketchPage.translateZ(.003);sketchPage.visible=false;whereScene.add(sketchPage);
@@ -93,7 +93,7 @@ function updateSketchVideo(){const near=videoReady(sketchExhibit,active&&(tourMo
 
 const snapExhibit=exhibits.find(ex=>ex.app.id==='snap');
 const snapVideo=document.createElement('video');snapVideo.muted=true;snapVideo.loop=true;snapVideo.playsInline=true;snapVideo.preload='none';
-snapVideo.style.cssText='width:360px;height:768px;border-radius:49px;object-fit:cover;pointer-events:none;opacity:0';
+snapVideo.style.cssText='width:360px;height:768px;border-radius:49px;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .7s ease';
 const snapPage=new CSS3DObject(snapVideo);snapPage.scale.setScalar(1.57/360);
 snapExhibit.screen.updateWorldMatrix(true,false);snapExhibit.screen.getWorldPosition(snapPage.position);snapExhibit.screen.getWorldQuaternion(snapPage.quaternion);
 snapPage.translateZ(.003);snapPage.visible=false;whereScene.add(snapPage);
@@ -105,7 +105,7 @@ function updateSnapVideo(){const near=videoReady(snapExhibit,active&&(tourMode?(
 
 const eonmyeongnokExhibit=exhibits.find(ex=>ex.app.id==='eonmyeongnok');
 const eonmyeongnokVideo=document.createElement('video');eonmyeongnokVideo.muted=true;eonmyeongnokVideo.loop=true;eonmyeongnokVideo.playsInline=true;eonmyeongnokVideo.preload='none';
-eonmyeongnokVideo.style.cssText='width:360px;height:768px;border-radius:49px;object-fit:cover;pointer-events:none;opacity:0';
+eonmyeongnokVideo.style.cssText='width:360px;height:768px;border-radius:49px;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .7s ease';
 const eonmyeongnokPage=new CSS3DObject(eonmyeongnokVideo);eonmyeongnokPage.scale.setScalar(1.57/360);
 eonmyeongnokExhibit.screen.updateWorldMatrix(true,false);eonmyeongnokExhibit.screen.getWorldPosition(eonmyeongnokPage.position);eonmyeongnokExhibit.screen.getWorldQuaternion(eonmyeongnokPage.quaternion);
 eonmyeongnokPage.translateZ(.003);eonmyeongnokPage.visible=false;whereScene.add(eonmyeongnokPage);
@@ -117,7 +117,7 @@ function updateEonmyeongnokVideo(){const near=videoReady(eonmyeongnokExhibit,act
 
 const inunaExhibit=exhibits.find(ex=>ex.app.id==='inuna');
 const inunaVideo=document.createElement('video');inunaVideo.muted=true;inunaVideo.loop=true;inunaVideo.playsInline=true;inunaVideo.preload='none';
-inunaVideo.style.cssText='width:360px;height:768px;border-radius:49px;object-fit:cover;pointer-events:none;opacity:0';
+inunaVideo.style.cssText='width:360px;height:768px;border-radius:49px;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .7s ease';
 const inunaPage=new CSS3DObject(inunaVideo);inunaPage.scale.setScalar(1.57/360);
 inunaExhibit.screen.updateWorldMatrix(true,false);inunaExhibit.screen.getWorldPosition(inunaPage.position);inunaExhibit.screen.getWorldQuaternion(inunaPage.quaternion);
 inunaPage.translateZ(.003);inunaPage.visible=false;whereScene.add(inunaPage);
@@ -129,7 +129,7 @@ function updateInunaVideo(){const near=videoReady(inunaExhibit,active&&(tourMode
 
 const haneulineExhibit=exhibits.find(ex=>ex.app.id==='harugi');
 const haneulineVideo=document.createElement('video');haneulineVideo.muted=true;haneulineVideo.loop=true;haneulineVideo.playsInline=true;haneulineVideo.preload='none';
-haneulineVideo.style.cssText='width:360px;height:768px;border-radius:49px;object-fit:cover;pointer-events:none;opacity:0';
+haneulineVideo.style.cssText='width:360px;height:768px;border-radius:49px;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .7s ease';
 const haneulinePage=new CSS3DObject(haneulineVideo);haneulinePage.scale.setScalar(1.57/360);
 haneulineExhibit.screen.updateWorldMatrix(true,false);haneulineExhibit.screen.getWorldPosition(haneulinePage.position);haneulineExhibit.screen.getWorldQuaternion(haneulinePage.quaternion);
 haneulinePage.translateZ(.003);haneulinePage.visible=false;whereScene.add(haneulinePage);
