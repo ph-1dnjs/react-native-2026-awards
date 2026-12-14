@@ -95,7 +95,7 @@ body.voteOnly #voteForm .voteCodeInput input{position:absolute;inset:0;width:100
 .voteCodeInput:focus-within .voteBoxes span{outline:1px solid #b89b70}
 .voteResend{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;color:rgba(245,236,216,.78);font-size:13px;line-height:1.5}
 #voteDone{text-align:center;padding:6px 0 2px}.voteSeal{display:grid;place-items:center;width:84px;height:84px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f8eed8,#c9a96e 55%,#8a6d40);box-shadow:0 0 0 6px #d9bf8c1f,0 0 40px #d9bf8c59;color:#3e2b0c;font-size:36px}
-body.voteOnly #detail #voting .voteDoneTitle{margin:20px 0 0;color:#f3e6c8;font:italic 700 44px/1 'Bodoni Moda',serif}.voteDoneTitle span{color:#e08a9a}
+body.voteOnly #detail #voting .voteDoneTitle{margin:20px 0 0;overflow:visible;color:#f3e6c8;font:italic 700 44px/1 'Bodoni Moda',serif}.voteDoneTitle span{color:#e08a9a}
 body.voteOnly #detail #voteStatus{margin:10px 0 0;color:rgba(245,236,216,.78);font-size:13px;line-height:1.6}body.voteOnly #detail #voteStatus:empty{display:none}
 .voteBottomRule{margin-top:26px}
 #voteEmailFields[hidden],#voteCodeFields[hidden],#voteForm[hidden],#voteDone[hidden],#voteContinue[hidden],#voteResendTimer[hidden]{display:none}
