@@ -115,3 +115,5 @@ body.voteOnly #sendVoteCode.isSending,body.voteOnly #resendVoteCode.isSending{di
 body.voteOnly #sendVoteCode.isSending:before,body.voteOnly #resendVoteCode.isSending:before{content:'';width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:voteSpin .7s linear infinite}
 @keyframes voteSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){body.voteOnly #sendVoteCode.isSending:before,body.voteOnly #resendVoteCode.isSending:before{animation:none}}
+
+.voteEmailInput{display:flex;align-items:center;gap:8px;max-width:280px}.voteEmailInput #voteEmail{min-width:0;flex:1}.voteEmailInput span{flex:none;color:#bfb3a5;font-size:13px}body.voteOnly .voteEmailInput{max-width:none}body.voteOnly .voteEmailInput span{color:#f5ecd8}

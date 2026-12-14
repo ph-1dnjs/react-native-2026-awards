@@ -143,12 +143,13 @@ export function setupVoting(apps, onClose, onCeremony) {
     return true;
   }
   async function sendVerificationCode() {
-    if (showClosed() || submitting || !shared || finished || Date.now() < resendAt || !voteEmail.reportValidity()) return;
-    const email = voteEmail.value.trim().toLowerCase();
-    if (!email.endsWith('@safience.com')) {
-      voteStatus.textContent = '@safience.com 이메일 주소만 사용할 수 있습니다.';
-      return;
-    }
+    if (showClosed() || submitting || !shared || finished || Date.now() < resendAt) return;
+    const email = voteEmail.value.trim().toLowerCase() + '@safience.com';
+    const emailCheck = document.createElement('input');
+    emailCheck.type = 'email';
+    emailCheck.value = email;
+    voteEmail.setCustomValidity(emailCheck.checkValidity() ? '' : '올바른 이메일 아이디를 입력해 주세요.');
+    if (!voteEmail.reportValidity()) return;
     sendingCode = true; submitting = true; refreshVote();
     try {
       await auth('otp', { email, create_user: true });
@@ -179,7 +180,7 @@ export function setupVoting(apps, onClose, onCeremony) {
   voteForm.addEventListener('submit', async event => {
     event.preventDefault();
     if (showClosed() || submitting || !currentApp || !requestedEmail || finished) return;
-    if (voteEmail.value.trim().toLowerCase() !== requestedEmail) { voteStatus.textContent = '변경된 이메일로 인증번호를 다시 받아 주세요.'; return; }
+    if (voteEmail.value.trim().toLowerCase() + '@safience.com' !== requestedEmail) { voteStatus.textContent = '변경된 이메일로 인증번호를 다시 받아 주세요.'; return; }
     if (voteCode.value.length !== 8) { voteStatus.textContent = '이메일의 8자리 인증번호를 입력해 주세요.'; return; }
     const app = currentApp;
     if (!confirm(`${app.name}에 투표하시겠습니까? 제출 후 변경할 수 없습니다.`)) return;
