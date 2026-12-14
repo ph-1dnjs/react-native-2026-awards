@@ -25,6 +25,18 @@ export function setupCeremony(apps, { preview = false, previewAwards = [] } = {}
     root.classList.add('is-preview');
     root.querySelector('.ceremony-header span').textContent = '미리보기 · 수상자와 수치는 모두 예시입니다';
     root.querySelector('.ceremony-results').hidden = true;
+    const finaleButton = document.createElement('button');
+    finaleButton.type = 'button'; finaleButton.textContent = '인기상부터 미리보기 ✦';
+    finaleButton.onclick = () => {
+      prepare();
+      const now = performance.now();
+      const popularityIndex = awards.findIndex(award => award.category === '인기상');
+      const startIndex = popularityIndex < 0 ? Math.max(0, awards.length - 1) : popularityIndex;
+      introEndAt = now - 2000 - (openingDuration + startIndex * 19) * 1000;
+      last = now; root.querySelector('.ceremony-start').hidden = true;
+      frame = requestAnimationFrame(animate);
+    };
+    root.querySelector('.ceremony-footer').prepend(finaleButton);
   }
   const hostBubble = root.querySelector('.ceremony-host-bubble');
   const winnerBubble = root.querySelector('.ceremony-winner-bubble');
@@ -59,8 +71,16 @@ export function setupCeremony(apps, { preview = false, previewAwards = [] } = {}
       startButton.textContent = '다시 시도';
     } finally { startButton.disabled = false; }
   }
-  let renderer, scene, camera, host, lectern, winner, started = false, startedAt = 0, last = 0, frame, applauding = false;
-  const audience = [];
+  let renderer, scene, camera, host, lectern, winner, started = false, startedAt = 0, last = 0, frame, applauding = false, finaleApplausePlayed = false;
+  const audience = [], finaleMembers = [];
+  const confetti = document.createElement('div');
+  confetti.className = 'ceremony-confetti'; confetti.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 60; i++) {
+    const piece = document.createElement('i');
+    piece.style.cssText = `--x:${(i * 37) % 100}%;--delay:${(i % 15) * -.23}s;--duration:${3 + (i % 7) * .3}s;--color:${['#f4ce72', '#f48ba3', '#a5d9ef', '#ffffff'][i % 4]}`;
+    confetti.appendChild(piece);
+  }
+  stage.appendChild(confetti);
   const screenPoint = new THREE.Vector3();
   function projectPosition(object, height) {
     object.getWorldPosition(screenPoint);
@@ -136,16 +156,27 @@ export function setupCeremony(apps, { preview = false, previewAwards = [] } = {}
       person.object.scale.setScalar(.7);
       scene.add(person.object); audience.push(person);
     }
+    for (const [id, memberIndex] of Object.entries(memberByExhibit)) {
+      const person = createParticipant(MEMBERS[memberIndex], { seed: memberIndex * 41.7 });
+      const app = apps.find(item => item.id === id);
+      if (app?.screens?.[0]) person.setScreen(app.screens[0]);
+      person.object.visible = false; person.object.scale.setScalar(.72);
+      scene.add(person.object); finaleMembers.push(person);
+    }
     addEventListener('resize', resize); resize();
   }
   function prepare() {
-    runId++; stopApplause(); introSound.pause(); introSound.currentTime = 0; introSound.volume = 1; cancelAnimationFrame(frame);
+    runId++; stopApplause(); finaleApplausePlayed = false; introSound.pause(); introSound.currentTime = 0; introSound.volume = 1; cancelAnimationFrame(frame);
     root.querySelector('.ceremony-start').disabled = awardsState === 'loading';
-    root.classList.remove('curtain-open', 'suspense', 'award-revealed', 'intro-playing', 'lights-off', 'host-lit', 'winner-lit');
+    root.classList.remove('curtain-open', 'suspense', 'award-revealed', 'intro-playing', 'lights-off', 'host-lit', 'winner-lit', 'finale');
+    finaleMembers.forEach(person => { person.object.visible = false; });
+    if (host) host.object.visible = true;
+    if (lectern) lectern.visible = true;
     root.querySelector('.ceremony-start').hidden = false;
   }
   async function replay() {
     const thisRun = ++runId;
+    finaleApplausePlayed = false;
     const startButton = root.querySelector('.ceremony-start');
     startButton.disabled = true;
     if (winner) { scene.remove(winner.object); winner = null; }
@@ -224,10 +255,10 @@ export function setupCeremony(apps, { preview = false, previewAwards = [] } = {}
       category.textContent = award.category; recipient.textContent = phase >= 5 && !finished ? `${award.app.author} · ${award.app.name}` : '';
       metric.textContent = phase >= 5 && !finished ? (award.metric || '') : '';
       root.classList.toggle('suspense', !finished && phase >= 2 && phase < 5);
-      hostBubble.textContent = finished ? '수상하신 모든 분께 축하의 박수를 보내 주세요!' : phase < 2 ? (!isFirstInCategory ? `${award.category}의 공동 수상자를 발표하겠습니다.` : finalAward ? `대망의 마지막 시상입니다! 마지막 부문은 ${award.category}입니다.` : index === 0 ? `첫 번째는 ${award.category} 부문입니다.` : `다음 시상 부문은 ${award.category}입니다.`) : phase < 5 ? `${award.category}을 받게 될 참가자는... 두구두구!` : phase < 8 ? `${award.category}을 받게 된 참가자 ${award.app.author}님입니다! 축하합니다!` : (award.explanation || (award.metric ? `${award.metric}의 기록으로 수상하게 되었습니다. 축하합니다!` : `${award.app.author}님, 수상을 축하합니다!`));
+      hostBubble.textContent = finished ? '이제 모든 시상이 끝났습니다. 전시를 빛내 주신 모든 분들을 무대로 모시겠습니다!'  : phase < 2 ? (!isFirstInCategory ? `${award.category}의 공동 수상자를 발표하겠습니다.` : finalAward ? `대망의 마지막 시상입니다! 마지막 부문은 ${award.category}입니다.` : index === 0 ? `첫 번째는 ${award.category} 부문입니다.` : `다음 시상 부문은 ${award.category}입니다.`) : phase < 5 ? `${award.category}을 받게 될 참가자는... 두구두구!` : phase < 8 ? `${award.category}을 받게 된 참가자 ${award.app.author}님입니다! 축하합니다!` : (award.explanation || (award.metric ? `${award.metric}의 기록으로 수상하게 되었습니다. 축하합니다!` : `${award.app.author}님, 수상을 축하합니다!`));
       const shouldApplaud = !finished && phase >= 5 && phase < 12;
       audienceApplauds = shouldApplaud;
-      if (shouldApplaud && !applauding) { applauding = true; applause.play().catch(() => {}); }
+      if (shouldApplaud && !applauding) { applause.loop = true; applauding = true; applause.play().catch(() => {}); }
       if (!shouldApplaud && applauding) stopApplause();
       winner.object.visible = !finished && phase >= 5 && phase < 16;
       if (phase < 9) { winner.object.position.set(-4.4 + Math.max(0, phase - 5) * .8, 0, 0); winner.object.rotation.y = Math.PI / 2; winner.setState('walk'); }
@@ -238,6 +269,31 @@ export function setupCeremony(apps, { preview = false, previewAwards = [] } = {}
       winner.update(dt);
       setLightPosition('winner', winner.object);
       if (!winnerBubble.hidden) positionBubble(winnerBubble, winner.object);
+    }
+    hostBubble.textContent = hostBubble.textContent.replace(/([.!?])\s+/g, '$1\n');
+    const finaleTime = elapsed - openingDuration - (awards.length ? awards.length * 19 + 8 : 6);
+    const finale = !introPlaying && untilOpening <= 0 && finaleTime >= 0;
+    root.classList.toggle('finale', finale);
+    if (finale) {
+      root.classList.remove('host-lit', 'winner-lit', 'lights-off', 'suspense', 'award-revealed');
+      host.object.visible = false; lectern.visible = false; hostBubble.hidden = true; winnerBubble.hidden = true;
+      if (winner) winner.object.visible = false;
+      banner.hidden = true; category.textContent = '함께해 주셔서 감사합니다!'; recipient.textContent = ''; metric.textContent = '';
+      audienceApplauds = true;
+      if (!finaleApplausePlayed) {
+        stopApplause(); finaleApplausePlayed = true; applause.loop = false;
+        applause.play().catch(() => {});
+      }
+      finaleMembers.forEach((person, index) => {
+        const target = (index - (finaleMembers.length - 1) / 2) * .72;
+        const entranceTime = finaleTime - (finaleMembers.length - 1 - index) * .7;
+        const start = -5.5;
+        const x = Math.min(target, start + Math.max(0, entranceTime) * 2.5);
+        person.object.visible = entranceTime >= 0;
+        person.object.position.set(x, 0, 0);
+        person.object.rotation.y = x < target ? Math.PI / 2 : 0;
+        person.setState(x < target ? 'walk' : 'wave'); person.update(dt);
+      });
     }
     for (const person of audience) {
       person.setState(audienceApplauds ? 'clap' : 'idle');

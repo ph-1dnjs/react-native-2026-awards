@@ -117,3 +117,29 @@ body.voteOnly #sendVoteCode.isSending:before,body.voteOnly #resendVoteCode.isSen
 @media(prefers-reduced-motion:reduce){body.voteOnly #sendVoteCode.isSending:before,body.voteOnly #resendVoteCode.isSending:before{animation:none}}
 
 .voteEmailInput{display:flex;align-items:center;gap:8px;max-width:280px}.voteEmailInput #voteEmail{min-width:0;flex:1}.voteEmailInput span{flex:none;color:#bfb3a5;font-size:13px}body.voteOnly .voteEmailInput{max-width:none}body.voteOnly .voteEmailInput span{color:#f5ecd8}
+
+/* Keep guestbook controls within the paper and give messages room to scroll. */
+body:not(.voteOnly) #detail .topStrip{display:none}
+body:not(.voteOnly) #detail .credits{width:min(760px,calc(100vw - 32px));height:min(680px,calc(100dvh - 32px));max-height:none;overflow:hidden}
+body:not(.voteOnly) #detail #guestbook{position:relative;display:flex;flex-direction:column;height:100%;min-height:0}
+body:not(.voteOnly) #guestbookClose{position:absolute;top:-36px;right:-8px;width:40px;height:40px;padding:0;color:#35312c;font-size:30px;line-height:1}
+body:not(.voteOnly) #guestbookList{flex:1;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:700px){
+ body.mobileActive:not(.voteOnly) #detail .topStrip,body.mobileActive.tourMode:not(.voteOnly) #detail .topStrip{display:none}
+ body.mobileActive:not(.voteOnly) #detail .credits,body.mobileActive.tourMode:not(.voteOnly) #detail .credits{width:100%;height:auto;min-height:100dvh;overflow:visible;padding-top:52px}
+ body.mobileActive:not(.voteOnly) #detail #guestbook{height:auto}
+ body.mobileActive:not(.voteOnly) #guestbookList,body.mobileActive.tourMode:not(.voteOnly) #guestbookList{min-height:35vh;overflow:visible}
+ body.mobileActive:not(.voteOnly) #guestbookClose{top:-44px;right:-8px}
+}
+.mobileStoreLinks img[hidden],.mobileStoreLinks span[hidden]{display:none}
+#detail .mobileStoreLinks a:has(span:not([hidden])),body.mobileActive #detail .topStrip .mobileStoreLinks a:has(span:not([hidden])){width:auto;height:auto;align-self:center}
+#apkGuide{z-index:31}
+@media(max-width:700px){
+ .mobileStoreLinks{display:flex;gap:8px}
+ #detail .mobileStoreLinks a{padding:0;border:0;display:block;width:38px;height:38px}
+ .mobileStoreLinks img{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px}
+ .mobileStoreLinks a.disabled{opacity:.35;pointer-events:none}
+ body.mobileActive #detail .topStrip .mobileStoreLinks{flex:none}
+ body.mobileActive #detail .topStrip .mobileStoreLinks a{width:32px;height:32px}
+}
+body:not(.voteOnly) #guestbook #showVoting{float:none;align-self:center;margin:0 0 12px!important;padding:9px 16px;border:0;border-radius:8px;background:#d5b28d;color:#1c1712;font-weight:700}
