@@ -145,6 +145,10 @@ export function setupVoting(apps, onClose, onCeremony) {
   async function sendVerificationCode() {
     if (showClosed() || submitting || !shared || finished || Date.now() < resendAt || !voteEmail.reportValidity()) return;
     const email = voteEmail.value.trim().toLowerCase();
+    if (!email.endsWith('@safience.com')) {
+      voteStatus.textContent = '@safience.com 이메일 주소만 사용할 수 있습니다.';
+      return;
+    }
     sendingCode = true; submitting = true; refreshVote();
     try {
       await auth('otp', { email, create_user: true });
