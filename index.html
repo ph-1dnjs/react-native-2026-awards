@@ -86,10 +86,10 @@ sketchVideo.style.cssText='width:360px;height:768px;border-radius:49px;object-fi
 const sketchPage=new CSS3DObject(sketchVideo);sketchPage.scale.setScalar(1.57/360);
 sketchExhibit.screen.updateWorldMatrix(true,false);sketchExhibit.screen.getWorldPosition(sketchPage.position);sketchExhibit.screen.getWorldQuaternion(sketchPage.quaternion);
 sketchPage.translateZ(.003);sketchPage.visible=false;whereScene.add(sketchPage);
-const videoNearSince=new Map();function videoReady(ex,near){if(!near){videoNearSince.delete(ex);return false}if(!mobileQuery.matches)return true;if(!videoNearSince.has(ex))videoNearSince.set(ex,performance.now());return performance.now()-videoNearSince.get(ex)>=1500}
+const videoNearSince=new Map();function videoReady(ex,near){if(!near){videoNearSince.delete(ex);return false}if(!mobileQuery.matches&&!monitorMode)return true;if(!videoNearSince.has(ex))videoNearSince.set(ex,performance.now());return performance.now()-videoNearSince.get(ex)>=(monitorMode?2500:1500)}
 let sketchStarted=false;sketchVideo.addEventListener('playing',()=>{sketchVideo.style.opacity='1'});
 function updateSketchVideo(){const near=videoReady(sketchExhibit,active&&(tourMode?(!tourAd&&orderedExhibits[tourIndex]===sketchExhibit):Math.hypot(playerPos.x-sketchExhibit.position.x,playerPos.z-sketchExhibit.position.z)<4));
- if(near&&!sketchStarted){sketchStarted=true;sketchVideo.loop=!mobileQuery.matches;sketchVideo.src='./assets/exhibits/sketchcatch-opening.mp4?v=20261215';sketchVideo.play().catch(()=>{})}else if(!near&&sketchStarted){sketchStarted=false;sketchVideo.pause();sketchVideo.removeAttribute('src');sketchVideo.load();sketchVideo.style.opacity='0'}
+ if(near&&!sketchStarted){sketchStarted=true;sketchVideo.loop=!mobileQuery.matches&&!monitorMode;sketchVideo.src='./assets/exhibits/sketchcatch-opening.mp4?v=20261215';sketchVideo.play().catch(()=>{})}else if(!near&&sketchStarted){sketchStarted=false;sketchVideo.pause();sketchVideo.removeAttribute('src');sketchVideo.load();sketchVideo.style.opacity='0'}
  const normal=new THREE.Vector3(0,0,1).applyQuaternion(sketchPage.quaternion);sketchPage.visible=near&&normal.dot(camera.position.clone().sub(sketchPage.position))>0;
 }
 
@@ -101,7 +101,7 @@ snapExhibit.screen.updateWorldMatrix(true,false);snapExhibit.screen.getWorldPosi
 snapPage.translateZ(.003);snapPage.visible=false;whereScene.add(snapPage);
 let snapStarted=false;snapVideo.addEventListener('playing',()=>{snapVideo.style.opacity='1'});
 function updateSnapVideo(){const near=videoReady(snapExhibit,active&&(tourMode?(!tourAd&&orderedExhibits[tourIndex]===snapExhibit):Math.hypot(playerPos.x-snapExhibit.position.x,playerPos.z-snapExhibit.position.z)<4));
- if(near&&!snapStarted){snapStarted=true;snapVideo.loop=!mobileQuery.matches;snapVideo.src='./assets/exhibits/snap-motion.mp4';snapVideo.play().catch(()=>{})}else if(!near&&snapStarted){snapStarted=false;snapVideo.pause();snapVideo.removeAttribute('src');snapVideo.load();snapVideo.style.opacity='0'}
+ if(near&&!snapStarted){snapStarted=true;snapVideo.loop=!mobileQuery.matches&&!monitorMode;snapVideo.src='./assets/exhibits/snap-motion.mp4';snapVideo.play().catch(()=>{})}else if(!near&&snapStarted){snapStarted=false;snapVideo.pause();snapVideo.removeAttribute('src');snapVideo.load();snapVideo.style.opacity='0'}
  const normal=new THREE.Vector3(0,0,1).applyQuaternion(snapPage.quaternion);snapPage.visible=near&&normal.dot(camera.position.clone().sub(snapPage.position))>0;
 }
 
@@ -113,7 +113,7 @@ eonmyeongnokExhibit.screen.updateWorldMatrix(true,false);eonmyeongnokExhibit.scr
 eonmyeongnokPage.translateZ(.003);eonmyeongnokPage.visible=false;whereScene.add(eonmyeongnokPage);
 let eonmyeongnokStarted=false;eonmyeongnokVideo.addEventListener('playing',()=>{eonmyeongnokVideo.style.opacity='1'});
 function updateEonmyeongnokVideo(){const near=videoReady(eonmyeongnokExhibit,active&&(tourMode?(!tourAd&&orderedExhibits[tourIndex]===eonmyeongnokExhibit):Math.hypot(playerPos.x-eonmyeongnokExhibit.position.x,playerPos.z-eonmyeongnokExhibit.position.z)<4));
- if(near&&!eonmyeongnokStarted){eonmyeongnokStarted=true;eonmyeongnokVideo.loop=!mobileQuery.matches;eonmyeongnokVideo.src='./assets/exhibits/eonmyeongnok-motion.mp4';eonmyeongnokVideo.play().catch(()=>{})}else if(!near&&eonmyeongnokStarted){eonmyeongnokStarted=false;eonmyeongnokVideo.pause();eonmyeongnokVideo.removeAttribute('src');eonmyeongnokVideo.load();eonmyeongnokVideo.style.opacity='0'}
+ if(near&&!eonmyeongnokStarted){eonmyeongnokStarted=true;eonmyeongnokVideo.loop=!mobileQuery.matches&&!monitorMode;eonmyeongnokVideo.src='./assets/exhibits/eonmyeongnok-motion.mp4';eonmyeongnokVideo.play().catch(()=>{})}else if(!near&&eonmyeongnokStarted){eonmyeongnokStarted=false;eonmyeongnokVideo.pause();eonmyeongnokVideo.removeAttribute('src');eonmyeongnokVideo.load();eonmyeongnokVideo.style.opacity='0'}
  const normal=new THREE.Vector3(0,0,1).applyQuaternion(eonmyeongnokPage.quaternion);eonmyeongnokPage.visible=near&&normal.dot(camera.position.clone().sub(eonmyeongnokPage.position))>0;
 }
 
@@ -125,7 +125,7 @@ inunaExhibit.screen.updateWorldMatrix(true,false);inunaExhibit.screen.getWorldPo
 inunaPage.translateZ(.003);inunaPage.visible=false;whereScene.add(inunaPage);
 let inunaStarted=false;inunaVideo.addEventListener('playing',()=>{inunaVideo.style.opacity='1'});
 function updateInunaVideo(){const near=videoReady(inunaExhibit,active&&(tourMode?(!tourAd&&orderedExhibits[tourIndex]===inunaExhibit):Math.hypot(playerPos.x-inunaExhibit.position.x,playerPos.z-inunaExhibit.position.z)<4));
- if(near&&!inunaStarted){inunaStarted=true;inunaVideo.loop=!mobileQuery.matches;inunaVideo.src='./assets/exhibits/inuna-promo.mp4?v=4';inunaVideo.play().catch(()=>{})}else if(!near&&inunaStarted){inunaStarted=false;inunaVideo.pause();inunaVideo.removeAttribute('src');inunaVideo.load();inunaVideo.style.opacity='0'}
+ if(near&&!inunaStarted){inunaStarted=true;inunaVideo.loop=!mobileQuery.matches&&!monitorMode;inunaVideo.src='./assets/exhibits/inuna-promo.mp4?v=4';inunaVideo.play().catch(()=>{})}else if(!near&&inunaStarted){inunaStarted=false;inunaVideo.pause();inunaVideo.removeAttribute('src');inunaVideo.load();inunaVideo.style.opacity='0'}
  const normal=new THREE.Vector3(0,0,1).applyQuaternion(inunaPage.quaternion);inunaPage.visible=near&&normal.dot(camera.position.clone().sub(inunaPage.position))>0;
 }
 
@@ -137,12 +137,12 @@ haneulineExhibit.screen.updateWorldMatrix(true,false);haneulineExhibit.screen.ge
 haneulinePage.translateZ(.003);haneulinePage.visible=false;whereScene.add(haneulinePage);
 let haneulineStarted=false;haneulineVideo.addEventListener('playing',()=>{haneulineVideo.style.opacity='1'});
 function updateHaneulineVideo(){const near=videoReady(haneulineExhibit,active&&(tourMode?(!tourAd&&orderedExhibits[tourIndex]===haneulineExhibit):Math.hypot(playerPos.x-haneulineExhibit.position.x,playerPos.z-haneulineExhibit.position.z)<4));
- if(near&&!haneulineStarted){haneulineStarted=true;haneulineVideo.loop=!mobileQuery.matches;haneulineVideo.src='./assets/exhibits/haneuline-intro.mp4';haneulineVideo.play().catch(()=>{})}else if(!near&&haneulineStarted){haneulineStarted=false;haneulineVideo.pause();haneulineVideo.removeAttribute('src');haneulineVideo.load();haneulineVideo.style.opacity='0'}
+ if(near&&!haneulineStarted){haneulineStarted=true;haneulineVideo.loop=!mobileQuery.matches&&!monitorMode;haneulineVideo.src='./assets/exhibits/haneuline-intro.mp4';haneulineVideo.play().catch(()=>{})}else if(!near&&haneulineStarted){haneulineStarted=false;haneulineVideo.pause();haneulineVideo.removeAttribute('src');haneulineVideo.load();haneulineVideo.style.opacity='0'}
  const normal=new THREE.Vector3(0,0,1).applyQuaternion(haneulinePage.quaternion);haneulinePage.visible=near&&normal.dot(camera.position.clone().sub(haneulinePage.position))>0;
 }
 
 function updateWherePage(){const near=videoReady(whereExhibit,active&&(tourMode?(!tourAd&&orderedExhibits[tourIndex]===whereExhibit):Math.hypot(playerPos.x-whereExhibit.position.x,playerPos.z-whereExhibit.position.z)<4));
- if(near&&!whereStarted){whereStarted=true;whereVideo.loop=!mobileQuery.matches;whereVideo.src='./assets/exhibits/where-motion.mp4';whereVideo.play().catch(()=>{})}else if(!near&&whereStarted){whereStarted=false;whereVideo.pause();whereVideo.removeAttribute('src');whereVideo.load();whereVideo.style.opacity='0'}
+ if(near&&!whereStarted){whereStarted=true;whereVideo.loop=!mobileQuery.matches&&!monitorMode;whereVideo.src='./assets/exhibits/where-motion.mp4';whereVideo.play().catch(()=>{})}else if(!near&&whereStarted){whereStarted=false;whereVideo.pause();whereVideo.removeAttribute('src');whereVideo.load();whereVideo.style.opacity='0'}
  const normal=new THREE.Vector3(0,0,1).applyQuaternion(wherePage.quaternion);wherePage.visible=near&&normal.dot(camera.position.clone().sub(wherePage.position))>0;
  if(wherePage.visible||sketchPage.visible||snapPage.visible||inunaPage.visible||haneulinePage.visible||eonmyeongnokPage.visible||whereRendered){whereRenderer.render(whereScene,camera);whereRendered=wherePage.visible||sketchPage.visible||snapPage.visible||inunaPage.visible||haneulinePage.visible||eonmyeongnokPage.visible}
 }
@@ -301,19 +301,20 @@ const storeDialog=document.querySelector('#storeDialog');function showStores(){i
 const monitorPoints=[
  {x:-3,z:8,yaw:.18}, {x:3,z:8,yaw:-.18},
  {x:-3,z:-8,yaw:Math.PI-.18}, {x:3,z:-8,yaw:-Math.PI+.18},
- ...[-7,0,7].map(z=>({x:-4.5,z:z-.7,yaw:1.38,height:2.5,pitch:-.1})),
- ...[-7,0,7].map(z=>({x:4.5,z:z+.7,yaw:-1.76,height:2.5,pitch:-.1})),
- {x:1,z:7.6,yaw:-3.08,height:2.5,pitch:-.1}
+ ...[-7,0,7].map((z,i)=>({x:-4.5,z:z-.7,yaw:1.38,height:2.5,pitch:-.1,video:exhibits[i].app.id})),
+ ...[-7,0,7].map((z,i)=>({x:4.5,z:z+.7,yaw:-1.76,height:2.5,pitch:-.1,video:exhibits[i+3].app.id})),
+ {x:1,z:7.6,yaw:-3.08,height:2.5,pitch:-.1,video:"inuna"}
 ];
-let monitorIndex=0,monitorNext=0,monitorFadeTimer=null,monitorCameraHeight=3.2;
-function showMonitorPoint(now){const point=monitorPoints[monitorIndex];playerPos.set(point.x,0,point.z);yaw=point.yaw;pitch=point.pitch??-.22;monitorCameraHeight=point.height||3.2;viewIndex=0;monitorIndex=(monitorIndex+1)%monitorPoints.length;monitorNext=now+10000}
+const monitorVideos={where:whereVideo,snap:snapVideo,eonmyeongnok:eonmyeongnokVideo,sketchcatch:sketchVideo,harugi:haneulineVideo,inuna:inunaVideo};
+let monitorIndex=0,monitorNext=0,monitorFadeTimer=null,monitorCameraHeight=3.2,monitorCurrentVideo=null;
+function showMonitorPoint(now){const point=monitorPoints[monitorIndex];monitorCurrentVideo=monitorVideos[point.video]||null;playerPos.set(point.x,0,point.z);yaw=point.yaw;pitch=point.pitch??-.22;monitorCameraHeight=point.height||3.2;viewIndex=0;monitorIndex=(monitorIndex+1)%monitorPoints.length;monitorNext=now+10000}
 function transitionMonitorPoint(){monitorNext=Infinity;fade.classList.add('show');monitorFadeTimer=setTimeout(()=>{monitorFadeTimer=null;if(active&&!selected&&!document.body.classList.contains('wheelOpen'))showMonitorPoint(performance.now());else monitorNext=performance.now()+10000;fade.classList.remove('show')},650)}
 if(monitorMode){
  document.body.classList.add('monitorMode');
  if(!groupMode.disabled)groupMode.click();
  document.querySelector('#enter').click();
  if(active)showMonitorPoint(performance.now());
- document.addEventListener('keydown',e=>{if(active&&!selected&&!monitorPresentation&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();if(monitorFadeTimer){clearTimeout(monitorFadeTimer);monitorFadeTimer=null;fade.classList.remove('show')}monitorNext=performance.now()+10000}});
+ document.addEventListener('keydown',e=>{if(active&&!selected&&!monitorPresentation&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();monitorCurrentVideo=null;if(monitorFadeTimer){clearTimeout(monitorFadeTimer);monitorFadeTimer=null;fade.classList.remove('show')}monitorNext=performance.now()+10000}});
 }
 
 // Play the billboard's sequence at :20 and :40 local time.
@@ -331,7 +332,7 @@ if(monitorMode){
  setInterval(()=>{const minute=new Date().getMinutes();if(minute===previousMinute)return;previousMinute=minute;if(minute===20||minute===40)startMonitorPresentation()},1000);
 }
 
-let last=performance.now(),sent=0,lastPosition=null;function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.06);last=now;if(monitorPresentation)keys.clear();if(monitorMode&&!monitorPresentation&&active&&!selected&&!document.body.classList.contains('wheelOpen')&&now>=monitorNext&&!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].some(key=>keys.has(key)))transitionMonitorPoint();if(active&&!selected&&!document.body.classList.contains('wheelOpen')){const forward=Number(keys.has('KeyW')||keys.has('ArrowUp'))-Number(keys.has('KeyS')||keys.has('ArrowDown'));const strafe=Number(keys.has('KeyD')||keys.has('ArrowRight'))-Number(keys.has('KeyA')||keys.has('ArrowLeft'));const len=Math.hypot(forward,strafe)||1;const speed=(mobileQuery.matches?1.2:2.0)*dt/len;playerPos.x=clamp(playerPos.x+(-Math.sin(yaw)*forward+Math.cos(yaw)*strafe)*speed,-7.65,7.65);playerPos.z=clamp(playerPos.z+(-Math.cos(yaw)*forward-Math.sin(yaw)*strafe)*speed,-10.8,10.8);nearest=null;let d=4.0;for(const ex of exhibits){const dd=Math.hypot(playerPos.x-ex.position.x,playerPos.z-ex.position.z);if(dd<d){d=dd;nearest=ex}}document.querySelector('#prompt').style.display='none';document.body.classList.toggle('near',!!nearest);if(nearest){document.querySelector('#promptAuthor').textContent=nearest.app.author;document.querySelector('#promptName').textContent=nearest.app.name;}if(connected&&channel&&now-sent>500){const moved=!lastPosition||Math.hypot(playerPos.x-lastPosition.x,playerPos.z-lastPosition.z)>.01||Math.abs(yaw-lastPosition.yaw)>.01;if(moved||now-sent>5000){sent=now;lastPosition={x:playerPos.x,z:playerPos.z,yaw};channel.send({type:'broadcast',event:'position',payload:{id:selfId,...lastPosition,seed:selfSeed}})}}}// Update the player and camera every frame; no head bob, shake or roll.
+let last=performance.now(),sent=0,lastPosition=null;function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.06);last=now;if(monitorPresentation)keys.clear();if(monitorMode&&!monitorPresentation&&active&&!selected&&!document.body.classList.contains('wheelOpen')&&now>=monitorNext&&(!monitorCurrentVideo||monitorCurrentVideo.ended||monitorCurrentVideo.error||(monitorCurrentVideo.paused&&now>=monitorNext+15000))&&!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].some(key=>keys.has(key)))transitionMonitorPoint();if(active&&!selected&&!document.body.classList.contains('wheelOpen')){const forward=Number(keys.has('KeyW')||keys.has('ArrowUp'))-Number(keys.has('KeyS')||keys.has('ArrowDown'));const strafe=Number(keys.has('KeyD')||keys.has('ArrowRight'))-Number(keys.has('KeyA')||keys.has('ArrowLeft'));const len=Math.hypot(forward,strafe)||1;const speed=(mobileQuery.matches?1.2:2.0)*dt/len;playerPos.x=clamp(playerPos.x+(-Math.sin(yaw)*forward+Math.cos(yaw)*strafe)*speed,-7.65,7.65);playerPos.z=clamp(playerPos.z+(-Math.cos(yaw)*forward-Math.sin(yaw)*strafe)*speed,-10.8,10.8);nearest=null;let d=4.0;for(const ex of exhibits){const dd=Math.hypot(playerPos.x-ex.position.x,playerPos.z-ex.position.z);if(dd<d){d=dd;nearest=ex}}document.querySelector('#prompt').style.display='none';document.body.classList.toggle('near',!!nearest);if(nearest){document.querySelector('#promptAuthor').textContent=nearest.app.author;document.querySelector('#promptName').textContent=nearest.app.name;}if(connected&&channel&&now-sent>500){const moved=!lastPosition||Math.hypot(playerPos.x-lastPosition.x,playerPos.z-lastPosition.z)>.01||Math.abs(yaw-lastPosition.yaw)>.01;if(moved||now-sent>5000){sent=now;lastPosition={x:playerPos.x,z:playerPos.z,yaw};channel.send({type:'broadcast',event:'position',payload:{id:selfId,...lastPosition,seed:selfSeed}})}}}// Update the player and camera every frame; no head bob, shake or roll.
 playerRig.position.copy(playerPos);playerRig.rotation.y=yaw;playerRig.visible=!monitorMode&&viewIndex!==0;
 const walking=active&&!selected&&['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].some(k=>keys.has(k));
 playerCharacter.setState(now<clapUntil?'clap':walking?'walk':'idle');playerCharacter.update(dt);for(const character of avatars.values()){const g=character.object,blend=1-Math.exp(-8*dt);g.position.x+=(character.targetX-g.position.x)*blend;g.position.z+=(character.targetZ-g.position.z)*blend;const turn=Math.atan2(Math.sin(character.targetYaw-g.rotation.y),Math.cos(character.targetYaw-g.rotation.y));g.rotation.y+=turn*blend;character.setState(now<(character.movingUntil||0)?'walk':'idle');character.update(dt)}
