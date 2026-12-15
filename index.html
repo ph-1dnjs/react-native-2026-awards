@@ -13,7 +13,7 @@ import * as THREE from 'three';
 import { CSS3DRenderer, CSS3DObject } from 'https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/renderers/CSS3DRenderer.js';
 import { createParticipant, createRandomVisitor, MEMBERS } from './participant.js';
 import { setupVoting } from './voting.js?v=7';
-import { setupCeremony } from './ceremony.js?v=19';
+import { setupCeremony } from './ceremony.js?v=20';
 const APPS=[
 {id:"eonmyeongnok",name:"언명록",author:"오트",messages:["언명록에서는 한국어, 영어, 중국어, 일본어 중 원하는 언어로 AI와 바로 음성 대화를 나눌 수 있어요.","책으로만 보던 외국어, 이제 AI와 실제로 이야기하면서 자연스럽게 입을 트여 보세요.","대화 중에 잠깐 말을 끊고 내 이야기를 해도 AI가 사람처럼 자연스럽게 바로 받아줘요.","매일 한 장씩 열리는 '오늘의 장'으로 낯선 도시에서의 실전 상황을 부담 없이 연습해 보세요.","틀릴까 봐 주저하지 않으셔도 돼요. 편하게 한마디씩 건네시면 대화 흐름에 맞춰 이어집니다.","대화가 끝나면 방금 잘 쓴 표현과 더 자연스럽게 바꿀 수 있는 한마디를 바로 짚어드려요.","원하는 상황이 있다면 '자유 대화'에서 나만의 장면을 직접 만들어 연습해 볼 수도 있어요.","오늘 나눈 대화와 배운 표현은 '나의 언명록' 달력에 차곡차곡 기록되어 언제든 다시 볼 수 있어요.","'수련장'에서 짧은 연습을 이어가다 보면 어느새 말하기 실력이 한 단계씩 늘어날 거예요.","말이 운명이 되는 순간을 기록하는 언명록에서 지금 바로 가볍게 첫 대화를 시작해 보세요."],tag:"교육",desc:"교육 앱입니다.",screens:["./assets/exhibits/eonmyeongnok.png"],ios:'https://apps.apple.com/kr/app/%EC%96%B8%EB%AA%85%EB%A1%9D/id6827848107',android:''},
 {id:"snap",name:"I Snap This",author:"코비",messages:['안녕하세요! 오늘 본 것 중에 남기고 싶은 거 있으셨어요?','마음에 드는 물건, 찍기만 하세요. 스티커는 제가 만들어 드릴게요.','배경 지우기는 이제 그만! 찰칵 한 번이면 물건만 쏙 빠져요.','만든 스티커는 나만의 캔버스에 마음껏 붙여 보세요.','다른 분들은 뭘 찍었을까요? 탐색에서 구경해 보세요.','마음에 드는 스티커엔 하트 하나 꾹 눌러 주세요.','자, 이제 여러분 차례예요. 첫 번째 스티커를 찍어 볼까요?'],tag:"사진 및 비디오",desc:"사진 및 비디오 앱입니다.",screens:["./assets/exhibits/snap.png"],ios:'https://apps.apple.com/kr/app/i-snap-this/id6829601549',android:'https://play.google.com/store/apps/details?id=com.kobe.isnapthis&pcampaignid=web_share'},
