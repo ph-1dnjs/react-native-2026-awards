@@ -40,7 +40,7 @@ create or replace function public.gallery_vote(p_exhibit_id text, p_test_key tex
 returns text language plpgsql security definer set search_path = '' as $$
 declare verified_email text;
 begin
-  if now() >= '2027-01-01T00:00:00+09:00'::timestamptz then
+  if now() >= '2026-12-28T14:00:00+09:00'::timestamptz then
     raise exception 'Voting is closed';
   end if;
   select lower(trim(email)) into verified_email from auth.users
@@ -67,9 +67,9 @@ end $$;
 create or replace function public.gallery_vote_results()
 returns table (exhibit_id text, votes bigint) language sql security definer set search_path = '' as $$
   select v.exhibit_id, count(*) from public.gallery_votes v
-  where now() >= '2027-01-01T00:00:00+09:00'::timestamptz
+  where now() >= '2026-12-28T14:00:00+09:00'::timestamptz
     and v.created_at >= '2026-12-16T00:00:00+09:00'::timestamptz
-    and v.created_at < '2027-01-01T00:00:00+09:00'::timestamptz group by v.exhibit_id;
+    and v.created_at < '2026-12-28T14:00:00+09:00'::timestamptz group by v.exhibit_id;
 $$;
 revoke all on function public.gallery_vote(text, text) from public, anon;
 revoke all on function public.gallery_vote_results() from public;
@@ -104,7 +104,7 @@ revoke all on public.gallery_award_activity from public, anon, authenticated;
 create or replace function public.gallery_applause(p_exhibit_id text)
 returns void language plpgsql security definer set search_path = '' as $$
 begin
-  if now() < '2026-12-16T00:00:00+09:00'::timestamptz or now() >= '2027-01-01T00:00:00+09:00'::timestamptz then
+  if now() < '2026-12-16T00:00:00+09:00'::timestamptz or now() >= '2026-12-28T14:00:00+09:00'::timestamptz then
     raise exception 'Exhibition is closed';
   end if;
   insert into public.gallery_applause_counts (exhibit_id, count) values (p_exhibit_id, 1)
@@ -116,7 +116,7 @@ end $$;
 create or replace function public.gallery_npc_dialogue(p_exhibit_id text)
 returns void language plpgsql security definer set search_path = '' as $$
 begin
-  if now() < '2026-12-16T00:00:00+09:00'::timestamptz or now() >= '2027-01-01T00:00:00+09:00'::timestamptz then
+  if now() < '2026-12-16T00:00:00+09:00'::timestamptz or now() >= '2026-12-28T14:00:00+09:00'::timestamptz then
     raise exception 'Exhibition is closed';
   end if;
   insert into public.gallery_award_activity (exhibit_id, npc_dialogues) values (p_exhibit_id, 1)
@@ -128,7 +128,7 @@ grant execute on function public.gallery_npc_dialogue(text) to anon, authenticat
 create or replace function public.gallery_record_guestbook_award()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
-  if now() >= '2026-12-16T00:00:00+09:00'::timestamptz and now() < '2027-01-01T00:00:00+09:00'::timestamptz then
+  if now() >= '2026-12-16T00:00:00+09:00'::timestamptz and now() < '2026-12-28T14:00:00+09:00'::timestamptz then
     insert into public.gallery_award_activity (exhibit_id, guestbook) values (new.exhibit_id, 1)
       on conflict (exhibit_id) do update set guestbook = public.gallery_award_activity.guestbook + 1;
   end if;
@@ -143,14 +143,14 @@ create or replace function public.gallery_award_stats()
 returns table (exhibit_id text, votes bigint, applause bigint, npc_dialogues bigint, guestbook bigint)
 language plpgsql security definer set search_path = '' as $$
 begin
-  if now() < '2027-01-01T00:00:00+09:00'::timestamptz then
+  if now() < '2026-12-28T14:00:00+09:00'::timestamptz then
     raise exception 'Exhibition is not finished';
   end if;
   return query
   with exhibits(id) as (values ('eonmyeongnok'),('snap'),('where'),('sketchcatch'),('ilguda'),('harugi'),('inuna')),
   vote_totals as (
     select v.exhibit_id, count(*) as total from public.gallery_votes v
-    where v.created_at >= '2026-12-16T00:00:00+09:00'::timestamptz and v.created_at < '2027-01-01T00:00:00+09:00'::timestamptz group by v.exhibit_id
+    where v.created_at >= '2026-12-16T00:00:00+09:00'::timestamptz and v.created_at < '2026-12-28T14:00:00+09:00'::timestamptz group by v.exhibit_id
   )
   select e.id, coalesce(v.total, 0), coalesce(a.applause, 0), coalesce(a.npc_dialogues, 0), coalesce(a.guestbook, 0)
   from exhibits e left join vote_totals v on v.exhibit_id = e.id
