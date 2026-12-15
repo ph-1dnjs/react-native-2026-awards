@@ -87,7 +87,7 @@ sketchPage.translateZ(.003);sketchPage.visible=false;whereScene.add(sketchPage);
 const videoNearSince=new Map();function videoReady(ex,near){if(!near){videoNearSince.delete(ex);return false}if(!mobileQuery.matches)return true;if(!videoNearSince.has(ex))videoNearSince.set(ex,performance.now());return performance.now()-videoNearSince.get(ex)>=1500}
 let sketchStarted=false;sketchVideo.addEventListener('playing',()=>{sketchVideo.style.opacity='1'});
 function updateSketchVideo(){const near=videoReady(sketchExhibit,active&&(tourMode?(!tourAd&&orderedExhibits[tourIndex]===sketchExhibit):Math.hypot(playerPos.x-sketchExhibit.position.x,playerPos.z-sketchExhibit.position.z)<4));
- if(near&&!sketchStarted){sketchStarted=true;sketchVideo.loop=!mobileQuery.matches;sketchVideo.src='./assets/exhibits/sketchcatch-opening.mp4';sketchVideo.play().catch(()=>{})}else if(!near&&sketchStarted){sketchStarted=false;sketchVideo.pause();sketchVideo.removeAttribute('src');sketchVideo.load();sketchVideo.style.opacity='0'}
+ if(near&&!sketchStarted){sketchStarted=true;sketchVideo.loop=!mobileQuery.matches;sketchVideo.src='./assets/exhibits/sketchcatch-opening.mp4?v=20261215';sketchVideo.play().catch(()=>{})}else if(!near&&sketchStarted){sketchStarted=false;sketchVideo.pause();sketchVideo.removeAttribute('src');sketchVideo.load();sketchVideo.style.opacity='0'}
  const normal=new THREE.Vector3(0,0,1).applyQuaternion(sketchPage.quaternion);sketchPage.visible=near&&normal.dot(camera.position.clone().sub(sketchPage.position))>0;
 }
 
