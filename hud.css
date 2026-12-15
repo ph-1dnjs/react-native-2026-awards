@@ -29,3 +29,8 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 #storeDialog>div{background:none;border:0;border-radius:0;box-shadow:none;text-align:center}#storeDialog h2{display:none}#storeDialog #storeClose{position:fixed;right:16px;top:calc(12px + env(safe-area-inset-top));z-index:1;width:44px;height:44px;padding:0;line-height:1}#storeDialog #storeApk{display:inline-block;border:0;border-bottom:1px solid currentColor;border-radius:0;padding:4px 0}
 
 #detail #android[hidden],#detail #mobileGoogle[hidden]{display:none}
+
+/* 전시장 모니터 송출에서는 관람 화면과 접속 상태를 중심으로 표시합니다. */
+body.monitorMode #menuButton, body.monitorMode #reticle, body.monitorMode #aimHint, body.monitorMode #prompt, body.monitorMode #mobileView, body.monitorMode #joystick { display: none !important; }
+
+body.monitorMode #tourFade { transition: opacity .65s ease-in-out; }
