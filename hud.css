@@ -34,3 +34,8 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 body.monitorMode #menuButton, body.monitorMode #reticle, body.monitorMode #aimHint, body.monitorMode #prompt, body.monitorMode #mobileView, body.monitorMode #joystick { display: none !important; }
 
 body.monitorMode #tourFade { transition: opacity .65s ease-in-out; }
+
+#monitorPresentation { position: fixed; inset: 0; z-index: 20; background: #080c16; opacity: 0; transition: opacity .65s ease-in-out; pointer-events: none; }
+#monitorPresentation.show { opacity: 1; }
+#monitorPresentation img, #monitorPresentation video { width: 100%; height: 100%; object-fit: contain; }
+#monitorPresentation [hidden], #monitorPresentation[hidden] { display: none; }
