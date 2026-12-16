@@ -28,7 +28,6 @@ export function setupVoting(apps, onClose, onCeremony) {
   let currentApp = null;
   let submitting = false;
   let sendingCode = false;
-  let exhibitorAccess = false;
   const shared = Boolean(config.supabaseUrl && config.supabaseAnonKey);
   async function rpc(name, body = {}, token = config.supabaseAnonKey) {
     const response = await fetch(config.supabaseUrl + '/rest/v1/rpc/' + name, { method: 'POST', headers: { apikey: config.supabaseAnonKey, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -50,7 +49,7 @@ export function setupVoting(apps, onClose, onCeremony) {
     try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; }
   }
   function refreshVote() {
-    const disabled = submitting || !shared || (beforeStart() && !exhibitorAccess) || closed() || finished;
+    const disabled = submitting || !shared || beforeStart() || closed() || finished;
     const seconds = Math.max(0, Math.ceil((resendAt - Date.now()) / 1000));
     sendCode.disabled = disabled || seconds > 0;
     resendCode.disabled = disabled || seconds > 0;
@@ -66,7 +65,7 @@ export function setupVoting(apps, onClose, onCeremony) {
     voteEmail.disabled = submitting || finished;
     voteCode.disabled = submitting || finished;
     if (!shared) voteStatus.textContent = '투표를 위해 서버 연결이 필요합니다.';
-    else if (beforeStart() && !exhibitorAccess) voteStatus.textContent = '전시 시작 후 투표할 수 있습니다.';
+    else if beforeStart() voteStatus.textContent = '전시 시작 후 투표할 수 있습니다.';
     else if (closed()) voteStatus.textContent = '투표가 종료되었습니다.';
 
   }
@@ -88,7 +87,7 @@ export function setupVoting(apps, onClose, onCeremony) {
   }
   let ceremonyShown = false;
   function showClosed() {
-    if ((exhibitorAccess || !beforeStart() || local) && !closed()) {
+    if ((!beforeStart() || local) && !closed()) {
       results.hidden = true;
       document.querySelector('#overlay').classList.remove('resultsOpen');
       lede.innerHTML = originalLede;
@@ -187,7 +186,7 @@ export function setupVoting(apps, onClose, onCeremony) {
     submitting = true; refreshVote();
     try {
       const session = await auth('verify', { email: requestedEmail, token: voteCode.value.trim(), type: 'email' });
-      const result = await rpc('gallery_vote', { p_exhibit_id: app.id, p_test_key: beforeStart() ? localStorage.getItem('rn2026-exhibitor-key') : null }, session.access_token);
+      const result = await rpc('gallery_vote', { p_exhibit_id: app.id, p_test_key: null }, session.access_token);
       finished = true;
       testFinished = result === 'test_duplicate' || result === 'test_ok';
       if (result === 'duplicate' || result === 'test_duplicate') {
@@ -223,7 +222,6 @@ export function setupVoting(apps, onClose, onCeremony) {
     enter() {
       return !showClosed();
     },
-    allowExhibitor() { exhibitorAccess = true; showClosed(); if (beforeStart() && !requestedEmail && !finished) voteStatus.textContent = '이메일 인증 후 테스트 투표할 수 있습니다. 실제 집계에는 반영되지 않습니다.'; refreshVote(); },
     select(app) { currentApp = app; document.querySelector('#voteIcon').src = './assets/icons/' + app.id + '.png'; document.querySelector('#voteAuthor').textContent = app.author; document.querySelector('#voteCategory').textContent = app.tag; refreshVote(); }
   };
 }
