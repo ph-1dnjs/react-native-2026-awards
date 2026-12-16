@@ -65,7 +65,7 @@ export function setupVoting(apps, onClose, onCeremony) {
     voteEmail.disabled = submitting || finished;
     voteCode.disabled = submitting || finished;
     if (!shared) voteStatus.textContent = '투표를 위해 서버 연결이 필요합니다.';
-    else if beforeStart() voteStatus.textContent = '전시 시작 후 투표할 수 있습니다.';
+    else if (beforeStart()) voteStatus.textContent = '전시 시작 후 투표할 수 있습니다.';
     else if (closed()) voteStatus.textContent = '투표가 종료되었습니다.';
 
   }
