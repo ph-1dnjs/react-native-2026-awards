@@ -322,6 +322,25 @@ export function setupCeremony(apps, { preview = false, previewAwards = [] } = {}
   root.querySelector('.ceremony-replay').onclick = prepare;
   root.querySelector('.ceremony-results').onclick = () => { root.hidden = true; prepare(); document.querySelector('#overlay').style.display = 'grid'; };
   return {
+    openInterim() {
+      root.hidden = false;
+      if (!started) { started = true; init(); }
+      prepare();
+      resize();
+      root.classList.add('interim');
+      host.object.visible = lectern.visible = false;
+      audience.forEach(person => { person.object.visible = false; });
+      const members = apps.map(app => finaleMembers[Object.keys(memberByExhibit).indexOf(app.id)]);
+      return {
+        root, stage, members, scene, camera, renderer,
+        close() {
+          root.hidden = true;
+          root.classList.remove('interim');
+          audience.forEach(person => { person.object.visible = true; });
+          prepare();
+        }
+      };
+    },
     show() {
       root.hidden = false;
       if (!started) { started = true; init(); }

@@ -1,0 +1,11 @@
+#overlay #interimButton { background: transparent; border: 0; color: #ffe1a3; padding: 12px 0; font-weight: 700; }
+#overlay #interimButton:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+.tally button {  background: #251615cc; color: #ffe1a3; border: 1px solid #d5b28d99;  border-radius: 40px; padding: 12px 19px; font-weight: 700;}@media(max-width:760px) {  #overlay .actions { gap: 10px; }  #overlay #interimButton { padding: 10px; font-size: 13px; }  #overlay .hero { overflow-y: auto; justify-content: safe center; }}#ceremony.interim :is(.ceremony-header,.ceremony-footer,.curtain-intro,.ceremony-bubble,.ceremony-screen>*) { display:none }.interim .tally { position:absolute; inset:0; z-index:4; text-align:center; color:#ffe7af }.tally header { margin-top:3vh; font-size:clamp(11px,1.5vw,16px); letter-spacing:.06em }.tally button { position:absolute; right:2%; top:1.5%; font-size:13px }.tally .announcement { position:absolute; top:16%; left:50%; transform:translate(-50%,-50%); text-align:center; width:min(76%,620px); font-size:clamp(18px,3vw,32px); font-weight:700; line-height:1.5; word-break:keep-all }.scores>div { position:absolute; top:78%; transform:translateX(-50%); white-space:nowrap; font-size:clamp(10px,3vw,18px); padding:5px 3px; border-radius:6px; background:#120f24dd }.scores b { display:block; margin-top:4px; font:700 clamp(14px,4vw,24px) monospace }.scores .leader { background:#ffdb87; color:#291829; box-shadow:0 0 20px #ffc64f80 }
+.tally .announcement small { display:block; margin-top:4px; font-size:clamp(14px,2vw,20px); font-weight:400 }
+.tally .announcement:has(.tally-logo) { top:17%; }
+.tally-logo { color:#fff4dc; font:italic 700 clamp(26px,6vh,64px)/1 'Bodoni Moda',serif; letter-spacing:-.02em; }
+.tally-logo span { display:block; font-size:.19em; letter-spacing:.42em; color:#f3e6c8; }
+.tally-logo em { color:#e2c894; }
+.tally-title { display:flex; align-items:center; justify-content:center; gap:.8em; margin-top:1.2vh; font-size:clamp(14px,2.5vh,24px); letter-spacing:.12em; }
+.tally-title::before,.tally-title::after { content:''; width:3em; height:1px; background:linear-gradient(90deg,transparent,#e2c894); }
+.tally-title::after { transform:scaleX(-1); }
