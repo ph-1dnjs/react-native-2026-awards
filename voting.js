@@ -93,11 +93,13 @@ export function setupVoting(apps, onClose, onCeremony) {
       lede.innerHTML = originalLede;
       countdown.hidden = true;
       document.querySelector('#enter').hidden = false;
+      document.querySelector('#quickVote').hidden = beforeStart();
       document.querySelector('.mode').hidden = false;
       return false;
     }
     onClose();
     document.querySelector('#enter').hidden = true;
+    document.querySelector('#quickVote').hidden = true;
     document.querySelector('.mode').hidden = true;
     if (beforeStart() && !local) {
       document.querySelector('#overlay').classList.remove('resultsOpen');

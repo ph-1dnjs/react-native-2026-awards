@@ -95,3 +95,12 @@
 
 
 #previewRedirectLink { justify-content: center; width: 100%; box-sizing: border-box; }
+
+#overlay #quickVote { height:58px; padding:0 24px; border:1px solid #e2c894; background:rgba(20,17,13,.8); color:#fff4dc; font-weight:800; }
+#overlay #quickVote[hidden] { display:none; }
+#quickVotePicker { margin-bottom:20px; }
+#quickVotePicker[hidden] { display:none; }
+#quickVotePicker label { display:block; margin-bottom:6px; color:#bfb3a5; font-size:12px; }
+#quickVoteApp { width:100%; padding:10px; border:1px solid #8d7856; background:#201c18; color:#f5f2ed; }
+body.quickVoteUnselected #detail .voteWork, body.quickVoteUnselected #detail .votePerf, body.quickVoteUnselected #detail #voting { display:none!important; }
+@media (max-width:760px) { #overlay #quickVote { width:100%; text-align:left; } }
